@@ -33,8 +33,10 @@ need_files() {
 
 case "${1:-}" in
 setup)
+  [ "${CLOUD_SHELL:-}" = "true" ] && die "this is Cloud Shell, not the VM. Connect first: gcloud compute ssh <vm-name> --zone=<zone>"
   sudo apt-get update -q && sudo apt-get install -y -q unzip curl git build-essential autoconf gperf \
-    libgmp-dev cmake libcudd-dev python3 || die "apt-get failed"
+    libgmp-dev cmake python3 || die "apt-get failed"
+  sudo apt-get install -y -q libcudd-dev || say "no libcudd-dev package: 'vm.sh yices' will build CUDD from source"
   say "swap: $(swapon --show | wc -l) line(s) (0 = none)"; say "setup done"
   ;;
 check)
@@ -50,6 +52,12 @@ yices)
   [ -d libpoly ] || git clone -q --depth 1 --branch "$LIBPOLY_TAG" https://github.com/SRI-CSL/libpoly || die "libpoly clone"
   (cd libpoly && mkdir -p build && cd build && cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$P" \
      -DLIBPOLY_BUILD_PYTHON_API=OFF >/dev/null && make -j"$(nproc)" >/dev/null && make install >/dev/null) || die "libpoly build"
+  if [ ! -f /usr/include/cudd.h ] && [ ! -f "$P/include/cudd.h" ]; then    # no distribution package: build CUDD 3.0.0
+    [ -d cudd ] || git clone -q --depth 1 --branch cudd-3.0.0 https://github.com/ivmai/cudd || die "cudd clone"
+    (cd cudd && touch aclocal.m4 configure Makefile.in config.h.in && ./configure --prefix="$P" --enable-shared=no \
+       CFLAGS="-fPIC -O2" >/dev/null && make -j"$(nproc)" >/dev/null && make install >/dev/null) || die "cudd build"
+    say "cudd 3.0.0 built from source ($(git -C cudd rev-parse --short HEAD))"
+  fi
   [ -d yices2 ] || git clone -q --depth 1 --branch "$YICES_TAG" https://github.com/SRI-CSL/yices2 || die "yices clone"
   (cd yices2 && autoconf && ./configure --enable-mcsat --prefix="$P" CPPFLAGS="-I$P/include" \
      LDFLAGS="-L$P/lib -Wl,-rpath,$P/lib" >/dev/null && make -j"$(nproc)" >/dev/null && make install >/dev/null) || die "yices build"
