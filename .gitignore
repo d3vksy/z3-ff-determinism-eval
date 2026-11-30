@@ -1,0 +1,11 @@
+__pycache__/
+/work/
+/out/
+/trial_work/
+/trial_out/
+/yices/
+/dl/
+/qed2/
+/chain.log
+/results_*.tar.gz
+/results_*/
