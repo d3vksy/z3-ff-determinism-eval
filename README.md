@@ -1,0 +1,162 @@
+# z3-ff-determinism-eval
+
+Evaluation harness for finite-field SMT solvers on determinism queries of zero-knowledge circuits.
+It compares the native finite-field solver of Z3 5.3.3 with cvc5 1.4.2 on 170 queries built from Circom
+circuits, checks every `sat` model independently, and tries to confirm `unsat` answers with certificates
+and with other solvers.
+
+Status: the code is complete and tested on a small scale (see [Verification](#verification)).
+The measured results are added under `results/` after the cloud run.
+
+## Layout
+
+```
+ffeval/                 the harness (Python >= 3.6, standard library only)
+  cli.py                commands and the order of the stages
+  config.py             pinned tools, solver configurations, limits, CSV columns
+  tools.py              download the solver binaries and verify their SHA-256
+  r1cs.py               R1CS -> two-copy determinism query (SMT-LIB QF_FF)
+  queries.py            query sets: the 170 queries, external suites, copies for Yices
+  execute.py            one solver process under the limits; status rules
+  runner.py             measured runs (pinning, order, repeats, calibration probe)
+  modelcheck.py         independent model checks (Python integers mod p)
+  certify.py            Z3 (ff-certify) certificates and their stand-alone check
+  selftest.py           known-answer checks run before any measurement
+  machine.py            machine record, choice of CPUs, preflight
+  calibration.py        statistics of the calibration probes
+  summary.py            counts, PAR-2, agreement, timing quality
+  util.py               logging, hashing
+data/
+  queries.csv           the 170 queries: SHA-256, tier, size, circuit names
+  r1cs_bundle.tar.gz    the R1CS files the queries are rebuilt from
+tests/                  unit tests
+vm.sh                   helper for a cloud VM (setup, Yices build, QED2 download, full chain, packing)
+```
+
+## Experiments
+
+| Command | What runs | Output folder |
+|---|---|---|
+| `main` | 170 queries x 5 main configurations, certificates for `unsat`, runs 2-3 for solved pairs, 2 ablations | `out/main/` |
+| `z541` | the same queries with Z3 5.4.1 (default configuration) | `out/z541/` |
+| `suite` | an external folder of `.smt2` files with `z3ff`, `cvc5ff_gb`, `cvc5ff_split` | `out/suite_<name>/` |
+| `mem16` | the (query, configuration) pairs that ended in `memout` in `main`, with 16384 MiB | `out/mem16_16384/` |
+| `yices` | the queries whose only answer in `main` was `unsat` from one solver, with Yices 2 (MCSat) | `out/yices/` |
+
+Configurations (`ffeval/config.py`):
+
+| Name | Solver | Options |
+|---|---|---|
+| `z3ff` | Z3 5.3.3 | default |
+| `z3ff_nouniq` | Z3 5.3.3 | `smt.ff.unique=false` |
+| `cvc5ff_gb` | cvc5 1.4.2 | `--produce-models` |
+| `cvc5ff_split` | cvc5 1.4.2 | `--produce-models --ff-solver=split` |
+| `cvc5ff_split_bitsum` | cvc5 1.4.2 | `--produce-models --ff-solver=split --ff-bitsum` |
+| `z3ff_nobit` (ablation) | Z3 5.3.3 | `smt.ff.bit_propagation=false smt.ff.bit_bounds=false` |
+| `z3ff_alloff` (ablation) | Z3 5.3.3 | the 16 Boolean `smt.ff.*` options that are on by default, all off |
+| `z3ff_541` | Z3 5.4.1 | default |
+| `yices_mcsat` | Yices 2 | default; the query's logic line is changed to `QF_FFA` |
+
+Run conditions: 300 s wall clock and `RLIMIT_AS` 8192 MiB per run, one pinned CPU per solver, seed 20261107.
+All configurations of a query run back to back on the same CPU in shuffled order. Every pair is run once;
+pairs solved in run 1 are run twice more. `timeout`, `memout`, `unknown`, `error` and `crash` are counted
+separately and never as `unsat`.
+
+## Reproduce
+
+Requirements: Linux, x86-64 (aarch64 is pinned but untested), Python 3.6+, internet access to PyPI, GitHub
+and Zenodo, about 10 GiB of memory per parallel run and 20 GiB of disk.
+
+```bash
+python3 -m unittest discover -s tests     # unit tests
+python3 -m ffeval check                   # tools, query rebuild (170 hashes), self-test; measures nothing
+python3 -m ffeval main --bg               # the main experiment, in the background
+python3 -m ffeval status                  # progress
+```
+
+On a fresh cloud VM, `vm.sh` runs everything in order:
+
+```bash
+bash vm.sh setup && bash vm.sh check
+bash vm.sh yices          # builds Yices 2 with MCSat
+bash vm.sh qed2           # downloads the CAV'24 artifact and extracts the QED2 family
+bash vm.sh trial          # 10 queries through every experiment
+bash vm.sh start          # main -> z541 -> suite -> mem16 -> yices, in the background
+bash vm.sh pack           # results_<date>.tar.gz with SHA256SUMS
+```
+
+The run for the paper uses a Google Cloud `n2-highmem-8` VM created with `--threads-per-core=1`
+(4 physical cores, 64 GiB), Ubuntu 24.04, three solver runs in parallel.
+
+## Output files
+
+Each experiment folder holds:
+
+| File | Content |
+|---|---|
+| `results.csv` | one row per (query, configuration, run): status, wall and CPU time, peak memory, model check, CPU number |
+| `ffcert.csv` (`main`) | one row per output of an `unsat` query: certificate result and checker verdict |
+| `calibration.csv` | time of a fixed workload on the solver's CPU right before each recorded run |
+| `run_info.json` | machine record, tool hashes, source hashes of this package, parameters, events, anomalies, summary |
+| `run.log` | the log |
+| `suite_index.csv` (`suite`) | SHA-256, path and `:status` annotation of every file of the suite |
+
+## Pinned tools
+
+| Tool | Source | SHA-256 of the binary (x86-64) |
+|---|---|---|
+| Z3 5.3.3 | PyPI wheel `z3-solver` 5.3.3.0 | `f6aa070c73728253a404a4a6f3f97b6d5306f61c215150f3ccaaaa709b326470` |
+| cvc5 1.4.2 | official release, `cvc5-Linux-x86_64-static-gpl.zip` (contains CoCoA) | `754bc9abb49bcd2ae095bf07a9ba2f68759bf0f232e71f601ac642f802a59fc8` |
+| certificate checker | `scripts/ff_certificate.py` of the Z3 5.3.3 source distribution | `f407434e934dd57abd7860cb41ed8f249a22d7ee1c561c34a3d5a30c6dc27c92` |
+| Z3 5.4.1 | PyPI wheel `z3-solver` 5.4.1.0 | `ae76a37c8eb5dc0cf62ce8990f2335a9c3d1b43e43106ef4bd722dfbcc26190a` |
+| Yices 2 | built from source by `vm.sh yices` (tag `yices-2.8.0`, libpoly `v0.2.1`) | recorded in `run_info.json` |
+
+A download whose hash differs stops the run.
+
+## Data
+
+| Tier | Source | Queries |
+|---|---|---|
+| B1 | Picus benchmarks `circomlib-cff5ab6`, `circomlibex-cff5ab6` (Veridise/Picus, commit `138b151`) | 132 |
+| C1 | Circom under-constrained bugs of zkbugs (zksecurity/zkbugs, commit `212cc50`) | 45 |
+
+Seven queries occur in both tiers, which gives 170 unique queries. The circuits were compiled with
+circom 2.2.3 and `--O0`. `data/r1cs_bundle.tar.gz` (SHA-256
+`0f310c3f943e2af27a47f55c129013cc70579ee13e8a3b5f0783f8b1ecc1e4fa`) holds the resulting R1CS files; the
+harness rebuilds each query from them and compares its SHA-256 with `data/queries.csv`.
+
+The R1CS files are derived from third-party circuits under their own licenses (circomlib at the pinned
+commit is GPL-3.0-or-later; the zkbugs entries come from 24 projects). They are not covered by this
+repository's license.
+
+The external suite used for `suite` is the QED2 family of the artifact of "Split Gröbner Bases for
+Satisfiability Modulo Finite Fields" (CAV 2024), Zenodo record 10917330. It is downloaded by `vm.sh qed2`
+and not stored here.
+
+## Verification
+
+Done on a 2-vCPU, 7.8 GiB machine (2026-11-30):
+
+- Unit tests pass (10 tests).
+- `check`: all 170 queries rebuild to the recorded SHA-256; the self-test passes (21 cases).
+- The package was compared with the single-file script used for the earlier conference-paper run
+  (`kcse_server_run.py`, version 2026-11-27.1) on 10 queries with a 20 s / 1024 MiB limit: the 113 result
+  rows and the 52 certificate rows are identical in status, order, model check and certificate verdict, and
+  the CSV header is the same.
+- `z541`, `mem16`, `suite` and `yices` were run on a small scale; an interrupted run resumed without
+  duplicate rows. For `suite`, the answers on the finite-field regression files of the Yices 2 repository
+  match the expected answers and all `sat` models pass the generic model check.
+
+Not yet verified:
+
+- Yices 2 itself (build, speed on a 254-bit field, model output format). The `yices` command was exercised
+  with a stand-in program only. Reading the Yices 2.8.0 sources shows that it accepts the logic `QF_FFA`,
+  `ff.add`, `ff.mul` and `(as ffN F)` constants, which is all the queries use.
+- The layout and syntax of the QED2 files.
+- Runs at the real limits (8192 and 16384 MiB) with this package.
+- `vm.sh setup`, `yices`, `qed2`, `trial` and `start`.
+
+## License
+
+The code in this repository is released under the MIT License (see `LICENSE`). The data under `data/` is
+derived from third-party work and keeps the licenses of its sources.
