@@ -98,11 +98,12 @@ PY
   unzip -Z1 "$Z" | grep '\.smt2$' > dl/smt2_list.txt
   say ".smt2 files in the archive: $(wc -l < dl/smt2_list.txt). Folders (files per folder):"
   awk -F/ '{NF--; print}' OFS=/ dl/smt2_list.txt | sort | uniq -c | sort -k2 | head -60
-  grep -i 'qed' dl/smt2_list.txt > dl/qed2_list.txt
-  n=$(wc -l < dl/qed2_list.txt); say "paths containing 'qed': $n"
-  [ "$n" -gt 0 ] || die "no path contains 'qed'; pick the folder by hand from the list above and extract it into ./qed2"
-  rm -rf qed2 && mkdir qed2 && unzip -q "$Z" $(sed 's/[][*?]/\\&/g' dl/qed2_list.txt | tr '\n' ' ') -d qed2 || die "unzip"
-  say "extracted $(find qed2 -name '*.smt2' | wc -l) files into ./qed2 (the paper reports 100 for this family)"
+  # the QED2 family of the paper is the folder "picus" of the artifact (101 files, two of them identical)
+  QDIR=experiments/benchmarks/smt2/picus
+  n=$(grep -c "^$QDIR/" dl/smt2_list.txt); say "files under $QDIR: $n"
+  [ "$n" -gt 0 ] || die "no file under $QDIR; pick the folder by hand from the list above and extract it into ./qed2"
+  rm -rf qed2 && mkdir qed2 && unzip -q "$Z" "$QDIR/*" -d qed2 || die "unzip"
+  say "extracted $(find qed2 -name '*.smt2' | wc -l) files into ./qed2"
   f=$(find qed2 -name '*.smt2' | head -1); say "first lines of $f:"; head -c 600 "$f"; echo
   ;;
 trial)
