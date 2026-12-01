@@ -9,10 +9,27 @@ from .execute import STOP, classify, memout_inferred, scan_outputs
 from .runner import save_info
 from .util import log, now_iso, read_text, sha256_file
 
-def _other_coeff(txt):
-    """A different canonical coefficient (stays below the modulus)."""
-    v = int(txt)
-    return str(v - 1) if v >= 2 else str(v + 1)
+def invalid_variants(text):
+    """Two changed copies of a certificate that cannot be valid, whatever the shape of its DAG.
+
+    scaled_root    one node is appended that multiplies the root by 2 and becomes the new root:
+                   the DAG then derives 2, not 1
+    changed_input  the first coefficient of the first input polynomial is changed:
+                   the inputs no longer match the query
+
+    Changing a coefficient inside the DAG is not a usable test. A node the root does not depend on, or whose
+    contributions cancel, can be changed and the certificate still derives 1 from the inputs: it stays valid.
+    """
+    out = {}
+    m = re.search(r"\)(\s*):root (\d+)\)\s*$", text)
+    n_nodes = len(re.findall(r"\((?:input|add|mul) ", text[text.index(":nodes"):])) if ":nodes" in text else 0
+    if m and n_nodes:
+        out["scaled_root"] = "%s\n  (mul %s 2 ()))%s:root %d)\n" % (text[:m.start()], m.group(2), m.group(1), n_nodes)
+    m = re.search(r":inputs \(\s*\(\((\d+)", text)
+    if m:
+        v = int(m.group(1))
+        out["changed_input"] = text[:m.start(1)] + str(v - 1 if v >= 2 else v + 1) + text[m.end(1):]
+    return out
 
 
 def cert_result(stdout, stderr, status):
@@ -178,7 +195,7 @@ def check_cert(runner, sub, cert, cpu):
 
 
 def cert_tamper(runner, cdir, cpu, n=5):
-    """Change one coefficient in up to n valid certificates: the checker must reject them."""
+    """Negative test of the checker on up to n valid certificates: both invalid variants must be rejected."""
     if not os.path.exists(runner.cert_path):
         return
     with open(runner.cert_path, newline="") as f:
@@ -191,14 +208,9 @@ def cert_tamper(runner, cdir, cpu, n=5):
         cert = os.path.join(cdir, "%s.o%d.cert" % (qid, i))
         if qid not in runner.qpaths or not os.path.exists(cert):     # e.g. a query outside --only / the bundle
             continue
-        text = read_text(cert)
-        mm = re.search(r"\(mul (\d+) (\d+) \(", text) or re.search(r"\(mul (\d+) (\d+)", text)
-        if not mm:
+        variants = invalid_variants(read_text(cert))
+        if not variants:
             continue
-        bad = text[:mm.start(2)] + _other_coeff(mm.group(2)) + text[mm.end(2):]
-        tp = cert + ".tampered"
-        with open(tp, "w") as f:
-            f.write(bad)
         sub = cert[:-5] + ".smt2"
         lines = read_text(runner.qpaths[qid]).split("\n")
         diff = [l for l in lines if l.startswith("(assert (or ") and "(not (= " in l][0]
@@ -208,15 +220,20 @@ def cert_tamper(runner, cdir, cpu, n=5):
             f.write("\n".join(base + ["(declare-const t_%d F)" % i,
                                       "(assert (= (ff.mul (ff.add %s (ff.neg %s)) t_%d) (as ff1 F)))" % (a, b, i),
                                       "(ff-certify)"]) + "\n")
-        v0, _, _ = check_cert(runner, sub, cert, cpu)
-        v1, _, d1 = check_cert(runner, sub, tp, cpu)
-        res.append({"query_id": qid, "output_index": i, "original": v0, "tampered": v1, "detail": d1[:120]})
+        entry = {"query_id": qid, "output_index": i, "original": check_cert(runner, sub, cert, cpu)[0]}
+        tp = cert + ".tampered"
+        for kind, bad_text in sorted(variants.items()):
+            with open(tp, "w") as f:
+                f.write(bad_text)
+            entry[kind] = check_cert(runner, sub, tp, cpu)[0]
+        res.append(entry)
         for pth in (tp, sub):
             try:
                 os.remove(pth)
             except OSError:
                 pass
     runner.info.setdefault("ffcert", {})["tamper_test"] = res
-    bad = [x for x in res if x["tampered"] != "rejected" or x["original"] != "valid"]
+    bad = [x for x in res if x["original"] != "valid"
+           or any(v != "rejected" for k, v in x.items() if k in ("scaled_root", "changed_input"))]
     if bad:
-        runner.anomaly("cert_tamper", "checker did not reject a changed certificate: %s" % bad)
+        runner.anomaly("cert_tamper", "checker did not reject an invalid certificate: %s" % bad)

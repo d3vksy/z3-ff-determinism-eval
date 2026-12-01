@@ -2,7 +2,7 @@
 import os
 import re
 
-from .certify import _other_coeff, cert_result, check_cert
+from .certify import cert_result, check_cert, invalid_variants
 from .config import PRIME
 from .execute import classify, run_one, scan_outputs
 from .modelcheck import check_model
@@ -70,12 +70,12 @@ def selftest(runner, configs):
         entry = {"result": r}
         if r == "certificate":
             entry["check"] = check_cert(runner, stem + ".smt2", stem + ".cert", cpu)[0]
-            text = read_text(stem + ".cert")
-            mm = re.search(r"\(mul (\d+) (\d+)", text)
-            if mm:
+            verdicts = []
+            for kind, bad_text in sorted(invalid_variants(read_text(stem + ".cert")).items()):
                 with open(stem + ".bad", "w") as f:
-                    f.write(text[:mm.start(2)] + _other_coeff(mm.group(2)) + text[mm.end(2):])
-                entry["tampered_check"] = check_cert(runner, stem + ".smt2", stem + ".bad", cpu)[0]
+                    f.write(bad_text)
+                verdicts.append(check_cert(runner, stem + ".smt2", stem + ".bad", cpu)[0])
+            entry["tampered_check"] = "rejected" if len(verdicts) == 2 and set(verdicts) == {"rejected"} else verdicts
         cres[name] = entry
     res["certificate"] = cres
     u, s = cres["selftest_unsat_square"], cres["selftest_sat_sqrt"]

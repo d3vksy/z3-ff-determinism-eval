@@ -105,6 +105,14 @@ class Certificates(unittest.TestCase):
         self.assertEqual(r("(ff-certificate-unavailable no-polynomial-refutation)", "", "other"), "no_refutation")
         self.assertEqual(r("", "", "timeout"), "timeout")
 
+    def test_invalid_variants(self):
+        cert = ("(ff-certificate\n :version 1\n :modulus 7\n :variables (x )\n :inputs (\n  ((1 0)(6)))\n"
+                " :nodes (\n  (input 0)\n  (mul 0 3 ()))\n :root 1)\n")
+        v = certify.invalid_variants(cert)
+        self.assertEqual(sorted(v), ["changed_input", "scaled_root"])
+        self.assertTrue(v["scaled_root"].endswith("  (mul 0 3 ())\n  (mul 1 2 ()))\n :root 2)\n"))
+        self.assertIn(":inputs (\n  ((2 0)(6)))", v["changed_input"])
+
 
 if __name__ == "__main__":
     unittest.main()
