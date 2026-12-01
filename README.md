@@ -5,8 +5,8 @@ It compares the native finite-field solver of Z3 5.3.3 with cvc5 1.4.2 on 170 qu
 circuits, checks every `sat` model independently, and tries to confirm `unsat` answers with certificates
 and with other solvers.
 
-Status: the code is complete and tested on a small scale (see [Verification](#verification)).
-The measured results are added under `results/` after the cloud run.
+Status: the code is complete and the cloud run of 2026-11-30 to 2026-12-01 is finished. Its output is under
+`results/` (see [Results](#results)).
 
 ## Layout
 
@@ -101,6 +101,39 @@ Each experiment folder holds:
 | `run.log` | the log |
 | `suite_index.csv` (`suite`) | SHA-256, path and `:status` annotation of every file of the suite |
 
+## Results
+
+`results/` is the unpacked output of `vm.sh pack` for the run on a Google Cloud `n2-highmem-8` VM
+(Intel Cascade Lake, 4 cores with SMT off, 62.8 GiB, Ubuntu 24.04.5, kernel 7.0.0-1018-gcp), three solver runs
+in parallel. `results/SHA256SUMS` lists every file; `results/env_record.txt` and `results/vm_facts.txt`
+describe the machine.
+
+Solved queries in run 1 (300 s, 8192 MiB):
+
+| Configuration | 170 determinism queries | QED2 family (100 unique files) |
+|---|---|---|
+| `z3ff` | 104 (18 sat, 86 unsat) | 71 (6 sat, 65 unsat) |
+| `z3ff_nouniq` | 104 (18 sat, 86 unsat) | - |
+| `cvc5ff_gb` | 75 (16 sat, 59 unsat) | 38 (5 sat, 33 unsat) |
+| `cvc5ff_split` | 81 (12 sat, 69 unsat) | 60 (3 sat, 57 unsat) |
+| `cvc5ff_split_bitsum` | 81 (12 sat, 69 unsat) | - |
+| `z3ff_541` | 104 (18 sat, 86 unsat) | - |
+
+- No query was answered `sat` by one configuration and `unsat` by another. All 429 `sat` rows passed the
+  independent model check (333 in `main`, 54 in `z541`, 42 in `suite_qed2`).
+- Runs 2 and 3 never changed a status.
+- Of the 91 queries with an `unsat` answer, 53 are fully certified; 19 are `unsat` for Z3 only and 5 for
+  cvc5 only.
+- `yices`: Yices 2.8.0 answered 1 of these 24 queries within the limits (BabyDbl, `unsat`, one of the five
+  cvc5-only queries) and none of the 19 Z3-only queries.
+- `mem16`: none of the 131 pairs that hit the 8192 MiB limit was solved with 16384 MiB.
+- Ablations on the 104 queries solved by `z3ff`: `z3ff_nobit` solves 94, `z3ff_alloff` 103.
+
+`results/main/run_info.json` records one anomaly, `cert_tamper`. It comes from the first version of the
+negative test of the certificate checker, which expected a certificate with one changed coefficient to be
+rejected; such a certificate can still be a valid refutation. The test was replaced (commit `d0982d5`) and
+rerun on the same certificates: all ten invalid variants were rejected (`ffcert.tamper_test` in the same file).
+
 ## Pinned tools
 
 | Tool | Source | SHA-256 of the binary (x86-64) |
@@ -147,14 +180,12 @@ Done on a 2-vCPU, 7.8 GiB machine (2026-11-30):
   duplicate rows. For `suite`, the answers on the finite-field regression files of the Yices 2 repository
   match the expected answers and all `sat` models pass the generic model check.
 
-Not yet verified:
+Not verified:
 
-- Yices 2 itself (build, speed on a 254-bit field, model output format). The `yices` command was exercised
-  with a stand-in program only. Reading the Yices 2.8.0 sources shows that it accepts the logic `QF_FFA`,
-  `ff.add`, `ff.mul` and `(as ffN F)` constants, which is all the queries use.
-- The layout and syntax of the QED2 files.
-- Runs at the real limits (8192 and 16384 MiB) with this package.
-- `vm.sh setup`, `yices`, `qed2`, `trial` and `start`.
+- The model output format of Yices 2: it returned no `sat` answer in the run.
+- `vm.sh trial` and `vm.sh start` were not used; the chain was started by hand. `vm.sh qed2` does not find
+  the QED2 family by itself: in the artifact it is the folder `experiments/benchmarks/smt2/picus`
+  (101 files, two of them identical).
 
 ## License
 
