@@ -1,0 +1,586 @@
+{
+ "schema": "ffeval-run/1",
+ "experiment": "yices",
+ "source": {
+  "version": "2026-12-01.1",
+  "sha256": "c619beec21526b62528cb8fb580470656793bea5dffe54a1c11476b18ab5195f",
+  "files": {
+   "__init__.py": "17b53e659d286f23b1176151683d6f6e5ffa7b508d66f8f6804cd9667bea387c",
+   "__main__.py": "13a1a5b340cdcfc1902b62be90e508c7c71886000d5bf087e7854aadf09fb35e",
+   "calibration.py": "2b4e8217ad208d9c38642f27823f034ec5d67b27e8fdb3006eddc2d6f8895c40",
+   "certify.py": "3bd3cfd09f7b395b9fb89bf931a3a7a5e4d1a9838568cb9c9a2246a8fecdcaa2",
+   "cli.py": "b3b197229d49d66c53779eff486a7b07a23010987a09f14f176b07d9bb1d0bdb",
+   "config.py": "f6ffec604fe8d7c4ba2274d6c2ee8191cee73eb8b4b51ee1044efebbb388910e",
+   "execute.py": "224fb90044cc15b7143eddb0a75b4f503e43b927f0b0efddd0c4430db0eee360",
+   "machine.py": "8bcdb2ef970cce96ddcd40b5ed409d7d0235c519573ea16a9fd945ceb32de473",
+   "modelcheck.py": "352f125aac9acf47b2cde8266cb312847d9b50505e9f31e7384cf645ff98d491",
+   "queries.py": "a4e4d17d6c730c0d62d4d39d7beb291989a481ba752598961625926351e553e6",
+   "r1cs.py": "9febc517daf3f9c3fb9512af58b06c1639ec75ae14fd72bffd507d6b65b292b0",
+   "runner.py": "387e77af6400e2b0b6553444704f4b1ecbbacc30df195d05177fc42fda818992",
+   "selftest.py": "4a5e5c5aafc110f1b4266cb702aad5cd55e7406f63d549a000747532d92450cf",
+   "summary.py": "b5effcd057ed201e093bf0f3481b67cfa9b5f7cb2e309380f01971f7f946ab47",
+   "tools.py": "0ab19631557a429d95c352d596cbd2858c8c4b79248b092ed88d6522c1532b57",
+   "util.py": "be1ba09c4ae2d564a158a790f9b9acfb7546166503e2826c62ad027eea13f2a1"
+  },
+  "git_commit": null,
+  "argv": [
+   "yices",
+   "--yices-bin",
+   "/home/d3vksy/z3-ff-determinism-eval/yices/bin/yices-smt2",
+   "--jobs",
+   "auto"
+  ]
+ },
+ "source_history": [
+  {
+   "version": "2026-12-01.1",
+   "sha256": "c619beec21526b62528cb8fb580470656793bea5dffe54a1c11476b18ab5195f",
+   "git_commit": null,
+   "first_used_utc": "2026-12-01T07:40:55+00:00"
+  }
+ ],
+ "parameters": {
+  "timeout_s": 300.0,
+  "mem_limit_mib_rlimit_as": 8192,
+  "reps": 3,
+  "seed": 20261107,
+  "jobs": 3,
+  "jobs_requested": "auto",
+  "pin_cpu": true,
+  "core_dumps": "soft RLIMIT_CORE = 1 for every solver process",
+  "design": "per query: all configurations back to back on one pinned CPU, order shuffled with random.Random('<seed>:<query_id>:<run>'); run 1 for every pair, runs 2..reps only for pairs solved in run 1; (get-model) appended to a temporary copy",
+  "status_rules": "timeout (killed by runner) > memout (OOM text, or signal death with peak RSS/VM >= 90% of the limit) > sat/unsat/unknown (first output line) > error > crash > other",
+  "cpus_used_for_solvers": [
+   3,
+   2,
+   1
+  ],
+  "configs": [
+   "yices_mcsat"
+  ],
+  "commands": {
+   "yices_mcsat": "<yices> <query>"
+  }
+ },
+ "environment": {
+  "recorded_at_utc": "2026-12-01T07:40:55+00:00",
+  "host_string": "kcse-vm.us-central1-a.c.z3-solver.internal|Intel(R) Xeon(R) CPU @ 2.80GHz|7.0.0-1018-gcp",
+  "hostname": "kcse-vm.us-central1-a.c.z3-solver.internal",
+  "os": {
+   "sysname": "Linux",
+   "kernel_release": "7.0.0-1018-gcp",
+   "kernel_version": "#20~24.04.1-Ubuntu SMP PREEMPT Fri Nov 13 17:31:51 UTC 2026",
+   "machine": "x86_64",
+   "platform": "Linux-7.0.0-1018-gcp-x86_64-with-glibc2.39",
+   "libc": "glibc 2.39",
+   "os_release": {
+    "PRETTY_NAME": "Ubuntu 24.04.5 LTS",
+    "NAME": "Ubuntu",
+    "VERSION_ID": "24.04",
+    "VERSION": "24.04.5 LTS (Noble Numbat)",
+    "ID": "ubuntu"
+   }
+  },
+  "python": {
+   "version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+   "executable": "/usr/bin/python3",
+   "implementation": "CPython"
+  },
+  "cpu": {
+   "model_name": "Intel(R) Xeon(R) CPU @ 2.80GHz",
+   "vendor": "GenuineIntel",
+   "architecture": "x86_64",
+   "logical_cpus": 4,
+   "logical_cpus_in_proc_cpuinfo": 4,
+   "allowed_cpus": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "physical_cores_allowed": 4,
+   "one_logical_cpu_per_core": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "sockets": 1,
+   "cores_seen_in_cpuinfo": 4,
+   "mhz_first_cpu": "2800.214",
+   "bogomips": "5600.42",
+   "cache_cpu0": [
+    "L1 Data 32K",
+    "L1 Instruction 32K",
+    "L2 Unified 1024K",
+    "L3 Unified 33792K"
+   ],
+   "selected_flags": [
+    "avx",
+    "avx2",
+    "avx512f",
+    "bmi2",
+    "adx",
+    "aes",
+    "sse4_2",
+    "ht",
+    "hypervisor"
+   ],
+   "scaling_governor_cpu0": "",
+   "cpuinfo_max_freq_khz_cpu0": "",
+   "smt_active": "0",
+   "lscpu": [
+    "Architecture:                            x86_64",
+    "CPU op-mode(s):                          32-bit, 64-bit",
+    "Address sizes:                           46 bits physical, 48 bits virtual",
+    "Byte Order:                              Little Endian",
+    "CPU(s):                                  4",
+    "On-line CPU(s) list:                     0-3",
+    "Vendor ID:                               GenuineIntel",
+    "Model name:                              Intel(R) Xeon(R) CPU @ 2.80GHz",
+    "CPU family:                              6",
+    "Model:                                   85",
+    "Thread(s) per core:                      1",
+    "Core(s) per socket:                      4",
+    "Socket(s):                               1",
+    "Stepping:                                7",
+    "BogoMIPS:                                5600.42",
+    "Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm avx512f avx512dq rdseed adx smap clflushopt clwb avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves arat avx512_vnni md_clear arch_capabilities",
+    "Hypervisor vendor:                       KVM",
+    "Virtualization type:                     full",
+    "L1d cache:                               128 KiB (4 instances)",
+    "L1i cache:                               128 KiB (4 instances)",
+    "L2 cache:                                4 MiB (4 instances)",
+    "L3 cache:                                33 MiB (1 instance)",
+    "NUMA node(s):                            1",
+    "NUMA node0 CPU(s):                       0-3",
+    "Vulnerability Gather data sampling:      Not affected",
+    "Vulnerability Ghostwrite:                Not affected",
+    "Vulnerability Indirect target selection: Mitigation; Aligned branch/return thunks",
+    "Vulnerability Itlb multihit:             Not affected",
+    "Vulnerability L1tf:                      Not affected",
+    "Vulnerability Mds:                       Not affected",
+    "Vulnerability Meltdown:                  Not affected",
+    "Vulnerability Mmio stale data:           Vulnerable: Clear CPU buffers attempted, no microcode; SMT Host state unknown",
+    "Vulnerability Old microcode:             Not affected",
+    "Vulnerability Reg file data sampling:    Not affected",
+    "Vulnerability Retbleed:                  Mitigation; Enhanced IBRS",
+    "Vulnerability Spec rstack overflow:      Not affected",
+    "Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl",
+    "Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization",
+    "Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop",
+    "Vulnerability Srbds:                     Not affected",
+    "Vulnerability Tsa:                       Not affected",
+    "Vulnerability Tsx async abort:           Vulnerable: Clear CPU buffers attempted, no microcode; SMT Host state unknown",
+    "Vulnerability Vmscape:                   Not affected"
+   ]
+  },
+  "memory": {
+   "MemTotal_kB": 65840668,
+   "MemAvailable_kB": 64758868,
+   "SwapTotal_kB": 0,
+   "SwapFree_kB": 0,
+   "MemTotal_GiB": 62.79,
+   "MemAvailable_GiB": 61.76,
+   "cgroup_memory_limit_bytes": null,
+   "transparent_hugepage": "always [madvise] never",
+   "overcommit_memory": "0",
+   "cgroup_cpu_max": ""
+  },
+  "virtualization": {
+   "systemd_detect_virt": "google",
+   "hypervisor_flag": true,
+   "dmi": {
+    "sys_vendor": "Google",
+    "product_name": "Google Compute Engine",
+    "chassis_vendor": "Google",
+    "bios_vendor": "Google"
+   },
+   "sys_hypervisor_type": "",
+   "dockerenv": false
+  },
+  "disk_workdir": {
+   "path": "/home/d3vksy/z3-ff-determinism-eval/work",
+   "total_GiB": 47.4,
+   "free_GiB": 41.4
+  },
+  "load_average": [
+   1.02490234375,
+   1.60546875,
+   2.3583984375
+  ],
+  "uptime_s": "63838.70",
+  "rlimits_of_runner": {
+   "RLIMIT_AS": [
+    -1,
+    -1
+   ],
+   "RLIMIT_DATA": [
+    -1,
+    -1
+   ],
+   "RLIMIT_STACK": [
+    8388608,
+    -1
+   ],
+   "RLIMIT_NOFILE": [
+    1024,
+    1048576
+   ],
+   "RLIMIT_NPROC": [
+    238511,
+    238511
+   ],
+   "RLIMIT_CORE": [
+    0,
+    -1
+   ]
+  },
+  "parallel_capacity": {
+   "auto_jobs": 3,
+   "limit_by_memory": 6,
+   "limit_by_cores": 3,
+   "auto_cap": 4,
+   "memory_available_gib": 61.76,
+   "physical_cores": 4,
+   "fast_cores": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "cores_fastest_first": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "cpuinfo_max_freq_khz": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  "in_container": false
+ },
+ "hosts_seen": [
+  {
+   "first_seen_utc": "2026-12-01T07:40:55+00:00",
+   "host_string": "kcse-vm.us-central1-a.c.z3-solver.internal|Intel(R) Xeon(R) CPU @ 2.80GHz|7.0.0-1018-gcp",
+   "cpu_model": "Intel(R) Xeon(R) CPU @ 2.80GHz",
+   "mem_total_gib": 62.79
+  }
+ ],
+ "events": [
+  {
+   "time_utc": "2026-12-01T07:40:55+00:00",
+   "event": "start",
+   "detail": "yices",
+   "version": "2026-12-01.1"
+  },
+  {
+   "time_utc": "2026-12-01T08:29:46+00:00",
+   "event": "all_done"
+  }
+ ],
+ "preflight": {
+  "fatal": [],
+  "warnings": [
+   "load average is 1.02: other programs are running; timing will be noisier"
+  ]
+ },
+ "tools": {
+  "z3": {
+   "source": "PyPI z3-solver 5.3.3.0 wheel",
+   "wheel": "z3_solver-5.3.3.0-py3-none-manylinux_2_27_x86_64.whl",
+   "wheel_sha256": "0431023a82278dab706c02a320f63178ee0755fb8f10a5c980f0bfe3c84f6f96",
+   "path": "/home/d3vksy/z3-ff-determinism-eval/work/tools/z3-5.3.3",
+   "expected_binary_sha256": "f6aa070c73728253a404a4a6f3f97b6d5306f61c215150f3ccaaaa709b326470",
+   "binary_sha256": "f6aa070c73728253a404a4a6f3f97b6d5306f61c215150f3ccaaaa709b326470",
+   "version_output": "Z3 version 5.3.3 - 64 bit"
+  },
+  "cvc5": {
+   "source": "cvc5 1.4.2 official release (GPL, static, CoCoA)",
+   "zip": "cvc5-Linux-x86_64-static-gpl.zip",
+   "zip_sha256": "bcfc59e9a5ca8bfe2891bd024faa08bc86e48d79b5705f781b6f5738eeda13ad",
+   "path": "/home/d3vksy/z3-ff-determinism-eval/work/tools/cvc5-1.4.2",
+   "expected_binary_sha256": "754bc9abb49bcd2ae095bf07a9ba2f68759bf0f232e71f601ac642f802a59fc8",
+   "binary_sha256": "754bc9abb49bcd2ae095bf07a9ba2f68759bf0f232e71f601ac642f802a59fc8",
+   "version_output": [
+    "cvc5 1.4.2 [git 282d5e0 on branch HEAD]",
+    "compiled as a unrestricted build with GCC version 11.4.0 on Oct  8 2026 01:43:29",
+    "",
+    "Copyright (c) 2009-2026 by the authors and their institutional"
+   ],
+   "show_config_cocoa": [
+    "cocoa         : yes"
+   ]
+  },
+  "ff_certificate_checker": {
+   "source": "Z3 5.3.3 sdist core/scripts/ff_certificate.py",
+   "path": "/home/d3vksy/z3-ff-determinism-eval/work/tools/ff_certificate.py",
+   "sha256": "f407434e934dd57abd7860cb41ed8f249a22d7ee1c561c34a3d5a30c6dc27c92"
+  },
+  "yices": {
+   "source": "user-supplied --yices-bin",
+   "path": "/home/d3vksy/z3-ff-determinism-eval/yices/bin/yices-smt2",
+   "binary_sha256": "743e051b1ee7577b61f67c0f5a0bb6f38b75c8b153b6460dfd6a49c7d4542aaa",
+   "version_output": [
+    "Yices 2.8.0",
+    "Copyright (c) 2026, SRI International.",
+    "Linked with GMP 6.3.0",
+    "Copyright Free Software Foundation, Inc.",
+    "LibPoly source-file notices (MCSAT support):",
+    "Copyright 2015, SRI International.",
+    "Copyright 2024, SRI International.",
+    "LibPoly u_memstream: Copyright 2020 Lag Free Games, LLC"
+   ]
+  }
+ },
+ "base_results": {
+  "path": "/home/d3vksy/z3-ff-determinism-eval/out/main/results.csv",
+  "sha256": "ceed478fb1beaa364f835bb199ad7f3e9df478efcde7e8d548b8917363bc5413",
+  "rows": 2342
+ },
+ "bundle": {
+  "path": "/home/d3vksy/z3-ff-determinism-eval/data/r1cs_bundle.tar.gz",
+  "sha256": "0f310c3f943e2af27a47f55c129013cc70579ee13e8a3b5f0783f8b1ecc1e4fa",
+  "queries_in_table": 170,
+  "queries_available": 170,
+  "queries_missing_from_bundle": [],
+  "entries_not_in_table": [],
+  "queries_rebuilt_now": 0,
+  "rebuild_seconds": 0.0,
+  "note": "every available query file matches its SHA-256 in data/queries.csv"
+ },
+ "selection": {
+  "rule": "queries answered (sat or unsat) by one solver only in run 1 of the main experiment, that answer being unsat",
+  "queries": [
+   {
+    "query_id": "2588d261d18c586d",
+    "unsat_by": "z3",
+    "circuit": "c1:selfxyz__self__zksecurity_second_pre_image_attacks_on_packbytesandposeidon_may_be_used_to_register_arbitrary_passports_and_dsc_certificates"
+   },
+   {
+    "query_id": "495e93b52d2a8b81",
+    "unsat_by": "z3",
+    "circuit": "c1:Rate-Limiting-Nullifier__circom-rln__veridise_spammers_may_slash_themselves"
+   },
+   {
+    "query_id": "7351af7a7b0d87d7",
+    "unsat_by": "z3",
+    "circuit": "c1:semaphore-protocol__semaphore__veridise_no_zero_value_validation"
+   },
+   {
+    "query_id": "9a862ae577d53b0d",
+    "unsat_by": "z3",
+    "circuit": "c1:worm-privacy__proof-of-burn__koukyosyumei_spend_missing_range_check"
+   },
+   {
+    "query_id": "b8442205dd3f13b3",
+    "unsat_by": "z3",
+    "circuit": "c1:Unirep__Unirep__veridise_missing_range_checks_on_comparison_circuits"
+   },
+   {
+    "query_id": "dc52e776d0445fee",
+    "unsat_by": "cvc5",
+    "circuit": "c1:inference-labs-inc__subnet-2-circom__koukyosyumei_clamp_comparator_overflow"
+   },
+   {
+    "query_id": "f500b5f4366f0754",
+    "unsat_by": "z3",
+    "circuit": "c1:selfxyz__self__zksecurity_missing_boolean_constraints_in_the_merkle_tree_path_leads_to_an_attacker_being_able_to_craft_a_fake_merkle_proof_for_an_arbitrary_leaf"
+   },
+   {
+    "query_id": "084cc19562f43045",
+    "unsat_by": "z3",
+    "circuit": "b1:circomlibex/BinSum@binsum@circomlib_32_5"
+   },
+   {
+    "query_id": "1e234da78eeab663",
+    "unsat_by": "z3",
+    "circuit": "b1:circomlibex/SMTHash2@smthash_poseidon@circomlib"
+   },
+   {
+    "query_id": "2f7ea87f8d9abc2c",
+    "unsat_by": "z3",
+    "circuit": "b1:circomlibex/BinSum@binsum@circomlib_32_2"
+   },
+   {
+    "query_id": "3e66a308be9b3918",
+    "unsat_by": "cvc5",
+    "circuit": "b1:circomlibex/Num2BitsNeg@bitify@circomlib_8"
+   },
+   {
+    "query_id": "47d9e68951c77a43",
+    "unsat_by": "z3",
+    "circuit": "b1:circomlibex/Num2Bits@bitify@circomlib_16"
+   },
+   {
+    "query_id": "4e86420e38fc56f3",
+    "unsat_by": "z3",
+    "circuit": "b1:circomlibex/SMTProcessorLevel@smtprocessorlevel@circomlib"
+   },
+   {
+    "query_id": "76d303c236ca108e",
+    "unsat_by": "cvc5",
+    "circuit": "b1:circomlib/Sign@sign;b1:circomlibex/Sign@sign@circomlib"
+   },
+   {
+    "query_id": "a181213f116669c8",
+    "unsat_by": "z3",
+    "circuit": "b1:circomlibex/SMTHash1@smthash_poseidon@circomlib"
+   },
+   {
+    "query_id": "ac261b2b8e7c176a",
+    "unsat_by": "z3",
+    "circuit": "b1:circomlibex/Num2Bits@bitify@circomlib_64"
+   },
+   {
+    "query_id": "aca2d412c0bc4610",
+    "unsat_by": "cvc5",
+    "circuit": "b1:circomlib/CompConstant@compconstant"
+   },
+   {
+    "query_id": "afe5524e1b7318f0",
+    "unsat_by": "z3",
+    "circuit": "b1:circomlibex/SMTHash1@smthash_mimc@circomlib"
+   },
+   {
+    "query_id": "bf2f436b88bc5a48",
+    "unsat_by": "z3",
+    "circuit": "b1:circomlibex/SMTHash2@smthash_mimc@circomlib"
+   },
+   {
+    "query_id": "c22362db7ced4753",
+    "unsat_by": "z3",
+    "circuit": "b1:circomlibex/BinSub@binsub@circomlib_16"
+   },
+   {
+    "query_id": "dfd34cbf7fab1626",
+    "unsat_by": "cvc5",
+    "circuit": "b1:circomlib/BabyDbl@babyjub;b1:circomlibex/BabyDbl@babyjub@circomlib"
+   },
+   {
+    "query_id": "f43a24586cd7abde",
+    "unsat_by": "z3",
+    "circuit": "b1:circomlibex/SMTVerifierLevel@smtverifierlevel@circomlib"
+   },
+   {
+    "query_id": "f7f56aa86196349d",
+    "unsat_by": "z3",
+    "circuit": "b1:circomlibex/Num2Bits@bitify@circomlib_32"
+   },
+   {
+    "query_id": "ff8d5c20977f594e",
+    "unsat_by": "z3",
+    "circuit": "b1:circomlib/Poseidon@poseidon"
+   }
+  ],
+  "conversion": "first line (set-logic QF_FF) replaced by (set-logic QF_FFA)"
+ },
+ "progress": {
+  "updated_at_utc": "2026-12-01T08:29:46+00:00",
+  "result_rows": 26,
+  "runs_this_invocation": 26,
+  "seconds_this_invocation": 2930.8
+ },
+ "calibration_at_start": {
+  "per_cpu": {
+   "1": {
+    "n": 3,
+    "min_s": 0.068756,
+    "median_s": 0.068769,
+    "max_s": 0.068841
+   },
+   "2": {
+    "n": 3,
+    "min_s": 0.068552,
+    "median_s": 0.069525,
+    "max_s": 0.069812
+   },
+   "3": {
+    "n": 3,
+    "min_s": 0.069127,
+    "median_s": 0.06943,
+    "max_s": 0.069815
+   }
+  },
+  "slowest_median_over_fastest": 1.014,
+  "max_over_min": 1.018
+ },
+ "summary": {
+  "computed_at_utc": "2026-12-01T08:29:46+00:00",
+  "per_config": {
+   "yices_mcsat": {
+    "queries_run": 24,
+    "status_counts_run1": {
+     "timeout": 22,
+     "memout": 1,
+     "unsat": 1
+    },
+    "sat_meaningful": 0,
+    "sat_structural_free_output": 0,
+    "solved": 1,
+    "solved_without_structural_sat": 1,
+    "par2_s": 585.969,
+    "inconsistent_across_runs": [],
+    "model_checks": {}
+   }
+  },
+  "sat_unsat_disagreements": [],
+  "unsat_by_one_solver_only": {},
+  "ffcert_per_query": {},
+  "ffcert_verdict_counts": {
+   "unsat": {},
+   "control_sat": {}
+  },
+  "timing_quality": {
+   "meaning": "cpu_s / wall_s of the recorded runs that lasted 5 s or longer; a solver that keeps its CPU stays close to 1",
+   "runs_considered": 26,
+   "cpu_share_min": 0.9998,
+   "cpu_share_p05": 0.9998,
+   "cpu_share_median": 0.9999,
+   "threshold": 0.9,
+   "recorded_runs_below_threshold": 0,
+   "recorded_timeouts_below_threshold": 0,
+   "repeated_runs_all_invocations": 0,
+   "clock_jumps_all_invocations": 0,
+   "retry_rule": "a run stopped by the wall-clock limit with cpu_s < 0.9 x wall_s is repeated, at most 2 times per run and 20 times per invocation; discarded attempts are listed under anomalies"
+  },
+  "calibration": {
+   "meaning": "time of a fixed single-thread workload run on the solver's CPU right before each recorded solver run (best of three loops). Equal times = the CPU behind the run was equally fast every time; larger times = a slower core, a lower clock frequency or a busy machine. A probe counts as slow above 1.25 x the 5th percentile",
+   "probes": 26,
+   "min_s": 0.068636,
+   "p05_s": 0.068817,
+   "median_s": 0.069101,
+   "p95_s": 0.070526,
+   "max_s": 0.070966,
+   "p95_over_p05": 1.025,
+   "max_over_min": 1.034,
+   "slow_probes": 0,
+   "slow_share": 0.0,
+   "per_cpu": {
+    "1": {
+     "n": 8,
+     "median_s": 0.069349,
+     "min_s": 0.068904,
+     "max_s": 0.070966
+    },
+    "2": {
+     "n": 10,
+     "median_s": 0.069079,
+     "min_s": 0.068817,
+     "max_s": 0.070109
+    },
+    "3": {
+     "n": 8,
+     "median_s": 0.069067,
+     "min_s": 0.068636,
+     "max_s": 0.069904
+    }
+   }
+  }
+ }
+}

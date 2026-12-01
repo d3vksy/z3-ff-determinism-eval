@@ -1,0 +1,390 @@
+2026-12-01T00:23:08Z machine: Intel(R) Xeon(R) CPU @ 2.80GHz | 4 logical CPUs, 4 physical cores usable | 62.8 GiB RAM (61.6 available) | Ubuntu 24.04.5 LTS | 7.0.0-1018-gcp
+2026-12-01T00:23:08Z parallel runs: 3 (chosen automatically) | 4 physical cores, 4 fast | memory allows 6 x 8192 MiB
+2026-12-01T00:23:08Z WARNING: load average is 1.11: other programs are running; timing will be noisier
+2026-12-01T00:23:08Z queries: 170 of 170 available (0 rebuilt now, all hashes verified)
+2026-12-01T00:23:09Z download Z3 5.4.1 wheel (attempt 1): https://files.pythonhosted.org/packages/04/bd/0f7c575074092d7606751245a1e3577cf5ab922c2a59389f39c4f037c749/z3_solver-5.4.1.0-py3-none-manylinux_2_27_x86_64.whl
+2026-12-01T00:23:11Z calibration probe, CPU 1: min 69.0 ms, median 69.1 ms, max 69.2 ms (3 probes)
+2026-12-01T00:23:11Z calibration probe, CPU 2: min 69.0 ms, median 69.0 ms, max 70.5 ms (3 probes)
+2026-12-01T00:23:11Z calibration probe, CPU 3: min 68.7 ms, median 69.4 ms, max 70.7 ms (3 probes)
+2026-12-01T00:23:11Z == z541 (z3ff_541): run 1: 170 runs to do in 170 query bundles (jobs=3; at most 4.7 h if every run hit the time limit)
+2026-12-01T00:25:30Z 05389b00acb0dd55 z3ff_541             r1 memout     138.82s rss=7681.8MiB
+2026-12-01T00:25:44Z 03c1b785f5d77c07 z3ff_541             r1 memout     152.55s rss=7745.3MiB
+2026-12-01T00:25:44Z 15e1ed2f96632f12 z3ff_541             r1 unsat        0.05s rss=39.9MiB
+2026-12-01T00:26:58Z 0d421823995338dc z3ff_541             r1 memout      87.38s rss=7437.0MiB
+2026-12-01T00:26:58Z 1e9cbbbf4ff73d0f z3ff_541             r1 sat          0.04s rss=39.3MiB model=ok
+2026-12-01T00:27:04Z 213baba5f0075855 z3ff_541             r1 sat          5.05s rss=245.2MiB model=ok
+2026-12-01T00:27:04Z 23af7940c59c183d z3ff_541             r1 sat          0.05s rss=39.7MiB model=ok
+2026-12-01T00:27:05Z 2588d261d18c586d z3ff_541             r1 unsat        0.64s rss=49.6MiB
+2026-12-01T00:28:12Z 06cd0f0560baa243 z3ff_541             r1 timeout    300.04s rss=560.1MiB
+2026-12-01T00:28:12Z 2e8df6417e545459 z3ff_541             r1 sat          0.23s rss=44.6MiB model=ok
+2026-12-01T00:30:45Z 1902c9b20fbaea0b z3ff_541             r1 timeout    300.01s rss=156.2MiB
+2026-12-01T00:31:21Z 30097261ae27f419 z3ff_541             r1 memout     188.63s rss=7546.3MiB
+2026-12-01T00:32:05Z 25e9ff972bd990ed z3ff_541             r1 timeout    300.03s rss=452.3MiB
+2026-12-01T00:32:06Z 40d8d1219a39972f z3ff_541             r1 sat          0.04s rss=39.3MiB model=ok
+2026-12-01T00:32:06Z 495e93b52d2a8b81 z3ff_541             r1 unsat        0.37s rss=44.4MiB
+2026-12-01T00:32:06Z 5cfe522eca0b519a z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T00:33:28Z 3292c4dc7ca1d218 z3ff_541             r1 memout     162.82s rss=7714.5MiB
+2026-12-01T00:34:19Z 67726297f7b5d24e z3ff_541             r1 memout     132.26s rss=7704.1MiB
+2026-12-01T00:34:19Z 736f681cb93ad80e z3ff_541             r1 unsat        0.05s rss=43.0MiB
+2026-12-01T00:34:20Z 8814fe3051c72911 z3ff_541             r1 sat          0.07s rss=42.8MiB model=ok
+2026-12-01T00:34:20Z 90306ed8acdb8425 z3ff_541             r1 sat          0.04s rss=39.3MiB model=ok
+2026-12-01T00:34:20Z 9206d83a92c7ac1d z3ff_541             r1 unsat        0.08s rss=41.3MiB
+2026-12-01T00:34:38Z 3487de928bf81858 z3ff_541             r1 memout     196.86s rss=7591.9MiB
+2026-12-01T00:35:13Z 7351af7a7b0d87d7 z3ff_541             r1 unsat      104.72s rss=1469.5MiB
+2026-12-01T00:35:20Z 9a862ae577d53b0d z3ff_541             r1 unsat        6.69s rss=256.6MiB
+2026-12-01T00:35:59Z 947c75227b6cb7ee z3ff_541             r1 memout      98.52s rss=7420.2MiB
+2026-12-01T00:37:04Z 9778599fce49ce36 z3ff_541             r1 memout     145.54s rss=7684.5MiB
+2026-12-01T00:40:20Z 9c92fb58af93db95 z3ff_541             r1 timeout    300.09s rss=1269.7MiB
+2026-12-01T00:40:28Z b8442205dd3f13b3 z3ff_541             r1 unsat        7.90s rss=117.6MiB
+2026-12-01T00:40:28Z bd9963f8e1091791 z3ff_541             r1 sat          0.10s rss=42.9MiB model=ok
+2026-12-01T00:40:29Z c015ccfa7837c3dd z3ff_541             r1 sat          0.15s rss=44.2MiB model=ok
+2026-12-01T00:40:29Z c928aa7494a610c5 z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T00:40:29Z caf0e5d57b8b6559 z3ff_541             r1 sat          0.04s rss=39.3MiB model=ok
+2026-12-01T00:40:30Z cbafb47d21f64996 z3ff_541             r1 sat          0.04s rss=39.3MiB model=ok
+2026-12-01T00:40:30Z d345bafc65845284 z3ff_541             r1 sat          0.19s rss=42.9MiB model=ok
+2026-12-01T00:40:59Z abbdbd2c7ae0c2eb z3ff_541             r1 timeout    300.02s rss=240.4MiB
+2026-12-01T00:42:04Z b76aa12cf97534d4 z3ff_541             r1 timeout    300.01s rss=155.8MiB
+2026-12-01T00:44:25Z d9af2aa551d09f6d z3ff_541             r1 memout     140.36s rss=7681.6MiB
+2026-12-01T00:44:25Z da4e642c7c7c06f4 z3ff_541             r1 sat          0.04s rss=39.3MiB model=ok
+2026-12-01T00:45:30Z d62ff29e7b5ecae4 z3ff_541             r1 timeout    300.08s rss=1164.3MiB
+2026-12-01T00:45:59Z d7f772d238d3e56d z3ff_541             r1 timeout    300.05s rss=818.2MiB
+2026-12-01T00:46:00Z f0437e082772b069 z3ff_541             r1 sat          0.10s rss=43.2MiB model=ok
+2026-12-01T00:46:04Z f500b5f4366f0754 z3ff_541             r1 unsat        4.40s rss=293.2MiB
+2026-12-01T00:46:05Z 02007c24ad0d4f0d z3ff_541             r1 unsat        0.05s rss=43.2MiB
+2026-12-01T00:49:25Z db49d64d746cf8ac z3ff_541             r1 timeout    300.02s rss=278.2MiB
+2026-12-01T00:49:26Z 084cc19562f43045 z3ff_541             r1 unsat        0.16s rss=43.8MiB
+2026-12-01T00:49:26Z 0a00cc5816fa8a39 z3ff_541             r1 unsat        0.05s rss=40.1MiB
+2026-12-01T00:49:26Z 0dd5fbb2df2f0663 z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T00:50:31Z dc52e776d0445fee z3ff_541             r1 timeout    300.02s rss=210.6MiB
+2026-12-01T00:50:31Z 140fa76b629c400a z3ff_541             r1 unsat        0.05s rss=39.3MiB
+2026-12-01T00:50:31Z 149b27c013b355d7 z3ff_541             r1 unsat        0.06s rss=42.9MiB
+2026-12-01T00:51:05Z 07d95ae9a9186dc2 z3ff_541             r1 timeout    300.01s rss=143.1MiB
+2026-12-01T00:51:06Z 1e234da78eeab663 z3ff_541             r1 unsat        0.35s rss=46.2MiB
+2026-12-01T00:51:06Z 1eec9b7c15935f3b z3ff_541             r1 unsat        0.04s rss=39.4MiB
+2026-12-01T00:51:06Z 1f9f4c1d0f64c257 z3ff_541             r1 unsat        0.05s rss=42.9MiB
+2026-12-01T00:51:06Z 222aa65287fe201c z3ff_541             r1 unsat        0.05s rss=42.5MiB
+2026-12-01T00:51:07Z 237a4f03fcca3815 z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T00:51:07Z 25990507c32e461b z3ff_541             r1 unsat        0.05s rss=40.5MiB
+2026-12-01T00:51:07Z 280421d7c7153c1b z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T00:51:07Z 2865dc57f70d4354 z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T00:52:42Z 16983b84c2f57a70 z3ff_541             r1 memout     130.86s rss=7681.0MiB
+2026-12-01T00:54:27Z 110f401501632ae0 z3ff_541             r1 timeout    300.03s rss=392.8MiB
+2026-12-01T00:56:08Z 2942b90017541362 z3ff_541             r1 timeout    300.01s rss=138.6MiB
+2026-12-01T00:56:08Z 2cc3fd6098bb6bf6 z3ff_541             r1 unsat        0.05s rss=42.5MiB
+2026-12-01T00:56:08Z 2cfb11a80ca92cca z3ff_541             r1 unsat        0.05s rss=40.3MiB
+2026-12-01T00:56:09Z 2f7ea87f8d9abc2c z3ff_541             r1 unsat        0.14s rss=43.7MiB
+2026-12-01T00:56:51Z 2a23f834a5b42800 z3ff_541             r1 memout     248.17s rss=7639.7MiB
+2026-12-01T00:56:51Z 37621b7e1f01e621 z3ff_541             r1 unsat        0.05s rss=39.4MiB
+2026-12-01T00:58:19Z 375e52b8ab2d8787 z3ff_541             r1 memout     130.18s rss=7684.2MiB
+2026-12-01T00:58:56Z 3c86ec286ca058fe z3ff_541             r1 memout     125.05s rss=7680.0MiB
+2026-12-01T00:58:57Z 4124d42fdc587385 z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T00:59:27Z 2ae5eb4022215602 z3ff_541             r1 timeout    300.01s rss=148.6MiB
+2026-12-01T01:01:17Z 422ba3c7f34c289a z3ff_541             r1 memout     140.38s rss=7680.8MiB
+2026-12-01T01:01:17Z 44e3dd768c18a258 z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T01:01:18Z 47d9e68951c77a43 z3ff_541             r1 unsat        0.06s rss=43.2MiB
+2026-12-01T01:01:18Z 490e3e08a29c41dc z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T01:01:18Z 4ab41d6aec181ae7 z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T01:01:19Z 4e86420e38fc56f3 z3ff_541             r1 unsat        0.34s rss=49.9MiB
+2026-12-01T01:02:46Z 442da607e9a99343 z3ff_541             r1 memout     198.64s rss=7547.7MiB
+2026-12-01T01:02:46Z 5330a294eaae60cf z3ff_541             r1 unsat        0.05s rss=42.8MiB
+2026-12-01T01:02:46Z 54bdc709bcee80f9 z3ff_541             r1 unsat        0.04s rss=39.4MiB
+2026-12-01T01:02:47Z 577e936162f8e9af z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T01:02:47Z 58334897a7bcb240 z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T01:02:47Z 5916b7d15601b7a2 z3ff_541             r1 unsat        0.05s rss=42.8MiB
+2026-12-01T01:02:48Z 5a56724bc06bb05a z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T01:03:19Z 3e66a308be9b3918 z3ff_541             r1 timeout    300.04s rss=357.6MiB
+2026-12-01T01:03:20Z 5d4dc5b29cb9aad6 z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T01:03:20Z 5eb4110253e963fc z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T01:03:20Z 5ff2e1c1ddd836e0 z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T01:03:20Z 6514060edbd84f66 z3ff_541             r1 unsat        0.05s rss=39.9MiB
+2026-12-01T01:06:19Z 531c0814370b8d7a z3ff_541             r1 timeout    300.01s rss=136.4MiB
+2026-12-01T01:06:20Z 6686c98f7889eeb5 z3ff_541             r1 unsat        0.24s rss=46.6MiB
+2026-12-01T01:07:48Z 5a8bcf2b12921e3c z3ff_541             r1 timeout    300.03s rss=343.6MiB
+2026-12-01T01:07:48Z 6fe25eff0c1dcc2a z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T01:07:48Z 70678c06e591e1f7 z3ff_541             r1 unsat        0.05s rss=40.0MiB
+2026-12-01T01:07:49Z 71d241a35c359710 z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T01:07:49Z 71fd89ef3b707206 z3ff_541             r1 sat          0.20s rss=43.7MiB model=ok
+2026-12-01T01:07:49Z 7382e1f814d8ed36 z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T01:08:21Z 665bd9dbdd61ecae z3ff_541             r1 timeout    300.03s rss=277.7MiB
+2026-12-01T01:08:44Z 6a63e906117685c1 z3ff_541             r1 memout     144.24s rss=7675.9MiB
+2026-12-01T01:10:34Z 7a0fa7d4aa0c1137 z3ff_541             r1 memout     133.48s rss=7696.4MiB
+2026-12-01T01:10:35Z 7f912d4f83263684 z3ff_541             r1 unsat        0.05s rss=39.9MiB
+2026-12-01T01:10:52Z 7e769a182816b9ad z3ff_541             r1 memout     127.27s rss=7682.6MiB
+2026-12-01T01:10:52Z 8326d398e09dc20c z3ff_541             r1 unsat        0.07s rss=43.4MiB
+2026-12-01T01:10:52Z 83409b7da80c0f44 z3ff_541             r1 unsat        0.05s rss=42.5MiB
+2026-12-01T01:12:50Z 76d303c236ca108e z3ff_541             r1 timeout    300.01s rss=126.3MiB
+2026-12-01T01:14:58Z 84b8c2904faded61 z3ff_541             r1 memout     127.75s rss=7680.9MiB
+2026-12-01T01:14:58Z 9198ac2d788b504f z3ff_541             r1 unsat        0.05s rss=42.4MiB
+2026-12-01T01:15:35Z 82c565d7b64f6747 z3ff_541             r1 timeout    300.02s rss=302.5MiB
+2026-12-01T01:15:52Z 84b034f9efac5fed z3ff_541             r1 timeout    300.01s rss=182.9MiB
+2026-12-01T01:17:25Z 91ad16a443f46a0b z3ff_541             r1 memout     147.29s rss=7674.3MiB
+2026-12-01T01:17:52Z 93400a02edc873e5 z3ff_541             r1 memout     137.06s rss=7678.0MiB
+2026-12-01T01:17:52Z 9aabeee583929dca z3ff_541             r1 unsat        0.05s rss=42.3MiB
+2026-12-01T01:17:53Z 9e79ca57f402ba07 z3ff_541             r1 sat          0.08s rss=42.7MiB model=ok
+2026-12-01T01:18:02Z 989b0d189594db05 z3ff_541             r1 memout     129.76s rss=7681.0MiB
+2026-12-01T01:18:03Z a093eeb5edb029b7 z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T01:18:03Z a181213f116669c8 z3ff_541             r1 unsat        0.43s rss=45.0MiB
+2026-12-01T01:20:14Z a18be6661f2ea648 z3ff_541             r1 memout     130.67s rss=7687.4MiB
+2026-12-01T01:22:26Z 99aa335cc25cdbb7 z3ff_541             r1 timeout    300.01s rss=132.2MiB
+2026-12-01T01:22:26Z a2c6d4b17c1f6596 z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T01:22:26Z a708841702f96722 z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T01:22:27Z ac261b2b8e7c176a z3ff_541             r1 unsat        0.53s rss=44.7MiB
+2026-12-01T01:22:53Z 9f289c99b084ea13 z3ff_541             r1 timeout    300.01s rss=177.9MiB
+2026-12-01T01:22:53Z ae17bd3f6b2b3107 z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T01:22:54Z af6e72970e0ccea1 z3ff_541             r1 sat          0.12s rss=43.6MiB model=ok
+2026-12-01T01:22:54Z af87d2a4418fad17 z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T01:22:54Z afe5524e1b7318f0 z3ff_541             r1 unsat        0.18s rss=46.0MiB
+2026-12-01T01:22:55Z b04ba52ca0ca6ab4 z3ff_541             r1 unsat        0.05s rss=40.3MiB
+2026-12-01T01:24:21Z a24f06054e146aad z3ff_541             r1 memout     246.98s rss=7639.8MiB
+2026-12-01T01:24:22Z b62357d814d47c90 z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T01:26:14Z b18bb220d4a080ec z3ff_541             r1 memout     198.76s rss=7549.8MiB
+2026-12-01T01:26:14Z baa68c0eee90e96f z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T01:26:14Z bf2f436b88bc5a48 z3ff_541             r1 unsat        0.18s rss=45.9MiB
+2026-12-01T01:27:27Z aca2d412c0bc4610 z3ff_541             r1 timeout    300.01s rss=126.6MiB
+2026-12-01T01:27:27Z c22362db7ced4753 z3ff_541             r1 unsat        0.06s rss=43.2MiB
+2026-12-01T01:27:28Z c2256cbda0e64294 z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T01:27:28Z c470eed16811e7d6 z3ff_541             r1 unsat        0.05s rss=39.3MiB
+2026-12-01T01:27:28Z cc200cf1c152a52d z3ff_541             r1 unsat        0.06s rss=40.4MiB
+2026-12-01T01:28:44Z c130f632dbc7bd1f z3ff_541             r1 memout     149.49s rss=7682.2MiB
+2026-12-01T01:28:44Z ce28400427e539f7 z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T01:29:22Z b723e730ee3a5bca z3ff_541             r1 timeout    300.01s rss=219.7MiB
+2026-12-01T01:29:22Z cf274a72472df06e z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T01:29:36Z cc964c78ea2fc5d7 z3ff_541             r1 memout     127.77s rss=7685.1MiB
+2026-12-01T01:29:37Z d071bdaad1a36b57 z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T01:33:45Z cebaa064d388ba73 z3ff_541             r1 timeout    300.01s rss=139.0MiB
+2026-12-01T01:34:22Z cf3eb5c559e76b6f z3ff_541             r1 timeout    300.01s rss=131.9MiB
+2026-12-01T01:34:23Z d91a1624240dc5b5 z3ff_541             r1 unsat        0.05s rss=40.0MiB
+2026-12-01T01:34:23Z da8d2031b8bfde7c z3ff_541             r1 unsat        0.05s rss=40.5MiB
+2026-12-01T01:34:23Z df1cf9762ac74b56 z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T01:34:24Z df6de19c949d3b34 z3ff_541             r1 sat          0.05s rss=42.8MiB model=ok
+2026-12-01T01:34:37Z d12dc4a975b4bc44 z3ff_541             r1 timeout    300.01s rss=136.9MiB
+2026-12-01T01:36:17Z d8a85a3199cab0b1 z3ff_541             r1 memout     151.78s rss=7731.5MiB
+2026-12-01T01:36:45Z e252c5fe46313dd9 z3ff_541             r1 memout     128.27s rss=7680.9MiB
+2026-12-01T01:36:46Z ea800dc9bea44295 z3ff_541             r1 unsat        0.05s rss=40.5MiB
+2026-12-01T01:36:58Z dfd34cbf7fab1626 z3ff_541             r1 memout     154.45s rss=7738.1MiB
+2026-12-01T01:36:58Z edcbdbf292ecf839 z3ff_541             r1 unsat        0.05s rss=39.3MiB
+2026-12-01T01:38:33Z e3fc97d3487cdb76 z3ff_541             r1 memout     136.07s rss=7678.5MiB
+2026-12-01T01:38:33Z ee6706d10ece89b7 z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T01:38:34Z f1fb2c89f3f97331 z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T01:41:46Z eb0ff2774c319b9d z3ff_541             r1 timeout    300.03s rss=287.1MiB
+2026-12-01T01:41:46Z f43a24586cd7abde z3ff_541             r1 unsat        0.19s rss=45.9MiB
+2026-12-01T01:41:59Z ee64aba6ed223983 z3ff_541             r1 timeout    300.02s rss=199.2MiB
+2026-12-01T01:41:59Z f6b7452ea69688b9 z3ff_541             r1 unsat        0.04s rss=39.3MiB
+2026-12-01T01:41:59Z f7f56aa86196349d z3ff_541             r1 unsat        0.13s rss=43.7MiB
+2026-12-01T01:42:24Z f2cec4d98a03aafc z3ff_541             r1 memout     229.97s rss=7789.4MiB
+2026-12-01T01:42:24Z fbeef3a8566b09ac z3ff_541             r1 unsat        0.05s rss=42.5MiB
+2026-12-01T01:44:20Z f98f1d6565626c57 z3ff_541             r1 memout     140.66s rss=7678.3MiB
+2026-12-01T01:44:21Z ff8d5c20977f594e z3ff_541             r1 unsat        0.35s rss=46.2MiB
+2026-12-01T01:46:34Z fe64d606d6ddda56 z3ff_541             r1 memout     249.77s rss=7639.6MiB
+2026-12-01T01:46:46Z f49e40c1d68fc3fa z3ff_541             r1 timeout    300.02s rss=195.8MiB
+2026-12-01T01:46:46Z == z541 (z3ff_541), run 2 (pairs solved in run 1): 104 runs to do in 104 query bundles (jobs=3; at most 2.9 h if every run hit the time limit)
+2026-12-01T01:46:47Z 1e9cbbbf4ff73d0f z3ff_541             r2 sat          0.04s rss=39.3MiB model=ok
+2026-12-01T01:46:47Z 15e1ed2f96632f12 z3ff_541             r2 unsat        0.05s rss=39.9MiB
+2026-12-01T01:46:47Z 23af7940c59c183d z3ff_541             r2 sat          0.04s rss=39.8MiB model=ok
+2026-12-01T01:46:48Z 2e8df6417e545459 z3ff_541             r2 sat          0.23s rss=44.6MiB model=ok
+2026-12-01T01:46:48Z 2588d261d18c586d z3ff_541             r2 unsat        0.64s rss=47.0MiB
+2026-12-01T01:46:48Z 40d8d1219a39972f z3ff_541             r2 sat          0.04s rss=39.3MiB model=ok
+2026-12-01T01:46:48Z 5cfe522eca0b519a z3ff_541             r2 unsat        0.04s rss=39.4MiB
+2026-12-01T01:46:48Z 495e93b52d2a8b81 z3ff_541             r2 unsat        0.37s rss=44.4MiB
+2026-12-01T01:46:48Z 736f681cb93ad80e z3ff_541             r2 unsat        0.05s rss=43.2MiB
+2026-12-01T01:46:49Z 8814fe3051c72911 z3ff_541             r2 sat          0.07s rss=42.8MiB model=ok
+2026-12-01T01:46:49Z 90306ed8acdb8425 z3ff_541             r2 sat          0.04s rss=39.3MiB model=ok
+2026-12-01T01:46:49Z 9206d83a92c7ac1d z3ff_541             r2 unsat        0.08s rss=41.3MiB
+2026-12-01T01:46:52Z 213baba5f0075855 z3ff_541             r2 sat          5.08s rss=245.3MiB model=ok
+2026-12-01T01:46:56Z 9a862ae577d53b0d z3ff_541             r2 unsat        6.74s rss=256.6MiB
+2026-12-01T01:46:57Z bd9963f8e1091791 z3ff_541             r2 sat          0.11s rss=43.0MiB model=ok
+2026-12-01T01:46:57Z c015ccfa7837c3dd z3ff_541             r2 sat          0.15s rss=44.2MiB model=ok
+2026-12-01T01:46:57Z c928aa7494a610c5 z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:46:58Z caf0e5d57b8b6559 z3ff_541             r2 sat          0.04s rss=39.3MiB model=ok
+2026-12-01T01:46:58Z cbafb47d21f64996 z3ff_541             r2 sat          0.04s rss=39.3MiB model=ok
+2026-12-01T01:46:58Z d345bafc65845284 z3ff_541             r2 sat          0.19s rss=42.9MiB model=ok
+2026-12-01T01:46:59Z da4e642c7c7c06f4 z3ff_541             r2 sat          0.04s rss=39.3MiB model=ok
+2026-12-01T01:46:59Z f0437e082772b069 z3ff_541             r2 sat          0.10s rss=43.2MiB model=ok
+2026-12-01T01:47:01Z b8442205dd3f13b3 z3ff_541             r2 unsat        8.18s rss=117.6MiB
+2026-12-01T01:47:01Z 02007c24ad0d4f0d z3ff_541             r2 unsat        0.05s rss=40.5MiB
+2026-12-01T01:47:01Z 084cc19562f43045 z3ff_541             r2 unsat        0.16s rss=43.7MiB
+2026-12-01T01:47:02Z 0a00cc5816fa8a39 z3ff_541             r2 unsat        0.05s rss=40.1MiB
+2026-12-01T01:47:02Z 0dd5fbb2df2f0663 z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:02Z 140fa76b629c400a z3ff_541             r2 unsat        0.05s rss=42.5MiB
+2026-12-01T01:47:02Z 149b27c013b355d7 z3ff_541             r2 unsat        0.06s rss=43.0MiB
+2026-12-01T01:47:03Z 1e234da78eeab663 z3ff_541             r2 unsat        0.35s rss=43.6MiB
+2026-12-01T01:47:03Z 1eec9b7c15935f3b z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:03Z 1f9f4c1d0f64c257 z3ff_541             r2 unsat        0.05s rss=42.9MiB
+2026-12-01T01:47:04Z f500b5f4366f0754 z3ff_541             r2 unsat        4.35s rss=293.0MiB
+2026-12-01T01:47:04Z 222aa65287fe201c z3ff_541             r2 unsat        0.05s rss=40.0MiB
+2026-12-01T01:47:04Z 237a4f03fcca3815 z3ff_541             r2 unsat        0.05s rss=42.4MiB
+2026-12-01T01:47:04Z 25990507c32e461b z3ff_541             r2 unsat        0.05s rss=40.4MiB
+2026-12-01T01:47:04Z 280421d7c7153c1b z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:04Z 2865dc57f70d4354 z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:04Z 2cc3fd6098bb6bf6 z3ff_541             r2 unsat        0.05s rss=42.4MiB
+2026-12-01T01:47:05Z 2cfb11a80ca92cca z3ff_541             r2 unsat        0.05s rss=40.3MiB
+2026-12-01T01:47:05Z 2f7ea87f8d9abc2c z3ff_541             r2 unsat        0.14s rss=43.7MiB
+2026-12-01T01:47:05Z 37621b7e1f01e621 z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:05Z 4124d42fdc587385 z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:05Z 44e3dd768c18a258 z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:05Z 47d9e68951c77a43 z3ff_541             r2 unsat        0.06s rss=43.2MiB
+2026-12-01T01:47:05Z 490e3e08a29c41dc z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:06Z 4ab41d6aec181ae7 z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:06Z 5330a294eaae60cf z3ff_541             r2 unsat        0.05s rss=42.8MiB
+2026-12-01T01:47:06Z 4e86420e38fc56f3 z3ff_541             r2 unsat        0.35s rss=49.9MiB
+2026-12-01T01:47:06Z 54bdc709bcee80f9 z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:06Z 577e936162f8e9af z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:06Z 58334897a7bcb240 z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:07Z 5916b7d15601b7a2 z3ff_541             r2 unsat        0.05s rss=42.8MiB
+2026-12-01T01:47:07Z 5a56724bc06bb05a z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:07Z 5d4dc5b29cb9aad6 z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:07Z 5eb4110253e963fc z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:07Z 5ff2e1c1ddd836e0 z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:07Z 6514060edbd84f66 z3ff_541             r2 unsat        0.05s rss=40.0MiB
+2026-12-01T01:47:07Z 6fe25eff0c1dcc2a z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:08Z 6686c98f7889eeb5 z3ff_541             r2 unsat        0.24s rss=46.3MiB
+2026-12-01T01:47:08Z 70678c06e591e1f7 z3ff_541             r2 unsat        0.05s rss=40.1MiB
+2026-12-01T01:47:08Z 71d241a35c359710 z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:08Z 7382e1f814d8ed36 z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:08Z 71fd89ef3b707206 z3ff_541             r2 sat          0.20s rss=43.7MiB model=ok
+2026-12-01T01:47:08Z 7f912d4f83263684 z3ff_541             r2 unsat        0.05s rss=40.1MiB
+2026-12-01T01:47:08Z 8326d398e09dc20c z3ff_541             r2 unsat        0.07s rss=43.3MiB
+2026-12-01T01:47:09Z 83409b7da80c0f44 z3ff_541             r2 unsat        0.05s rss=39.3MiB
+2026-12-01T01:47:09Z 9198ac2d788b504f z3ff_541             r2 unsat        0.05s rss=42.4MiB
+2026-12-01T01:47:09Z 9aabeee583929dca z3ff_541             r2 unsat        0.05s rss=42.3MiB
+2026-12-01T01:47:09Z 9e79ca57f402ba07 z3ff_541             r2 sat          0.08s rss=42.7MiB model=ok
+2026-12-01T01:47:09Z a093eeb5edb029b7 z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:09Z a2c6d4b17c1f6596 z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:10Z a181213f116669c8 z3ff_541             r2 unsat        0.43s rss=45.0MiB
+2026-12-01T01:47:10Z a708841702f96722 z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:10Z ae17bd3f6b2b3107 z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:10Z af6e72970e0ccea1 z3ff_541             r2 sat          0.11s rss=43.6MiB model=ok
+2026-12-01T01:47:10Z ac261b2b8e7c176a z3ff_541             r2 unsat        0.53s rss=44.6MiB
+2026-12-01T01:47:11Z af87d2a4418fad17 z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:11Z afe5524e1b7318f0 z3ff_541             r2 unsat        0.18s rss=46.1MiB
+2026-12-01T01:47:11Z b04ba52ca0ca6ab4 z3ff_541             r2 unsat        0.05s rss=40.4MiB
+2026-12-01T01:47:11Z b62357d814d47c90 z3ff_541             r2 unsat        0.04s rss=39.4MiB
+2026-12-01T01:47:11Z baa68c0eee90e96f z3ff_541             r2 unsat        0.04s rss=42.4MiB
+2026-12-01T01:47:11Z c22362db7ced4753 z3ff_541             r2 unsat        0.06s rss=43.2MiB
+2026-12-01T01:47:12Z bf2f436b88bc5a48 z3ff_541             r2 unsat        0.18s rss=45.9MiB
+2026-12-01T01:47:12Z c2256cbda0e64294 z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:12Z c470eed16811e7d6 z3ff_541             r2 unsat        0.05s rss=39.3MiB
+2026-12-01T01:47:12Z cc200cf1c152a52d z3ff_541             r2 unsat        0.05s rss=40.5MiB
+2026-12-01T01:47:12Z ce28400427e539f7 z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:12Z cf274a72472df06e z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:12Z d071bdaad1a36b57 z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:13Z d91a1624240dc5b5 z3ff_541             r2 unsat        0.05s rss=40.0MiB
+2026-12-01T01:47:13Z da8d2031b8bfde7c z3ff_541             r2 unsat        0.05s rss=40.5MiB
+2026-12-01T01:47:13Z df1cf9762ac74b56 z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:13Z df6de19c949d3b34 z3ff_541             r2 sat          0.05s rss=42.8MiB model=ok
+2026-12-01T01:47:13Z ea800dc9bea44295 z3ff_541             r2 unsat        0.05s rss=40.5MiB
+2026-12-01T01:47:13Z edcbdbf292ecf839 z3ff_541             r2 unsat        0.05s rss=42.5MiB
+2026-12-01T01:47:13Z ee6706d10ece89b7 z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:13Z f1fb2c89f3f97331 z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:14Z f6b7452ea69688b9 z3ff_541             r2 unsat        0.04s rss=39.3MiB
+2026-12-01T01:47:14Z f43a24586cd7abde z3ff_541             r2 unsat        0.19s rss=46.1MiB
+2026-12-01T01:47:14Z fbeef3a8566b09ac z3ff_541             r2 unsat        0.05s rss=42.5MiB
+2026-12-01T01:47:14Z f7f56aa86196349d z3ff_541             r2 unsat        0.13s rss=43.7MiB
+2026-12-01T01:47:15Z ff8d5c20977f594e z3ff_541             r2 unsat        0.34s rss=46.2MiB
+2026-12-01T01:48:30Z 7351af7a7b0d87d7 z3ff_541             r2 unsat      101.75s rss=1469.5MiB
+2026-12-01T01:48:30Z == z541 (z3ff_541), run 3 (pairs solved in run 1): 104 runs to do in 104 query bundles (jobs=3; at most 2.9 h if every run hit the time limit)
+2026-12-01T01:48:30Z 1e9cbbbf4ff73d0f z3ff_541             r3 sat          0.04s rss=39.8MiB model=ok
+2026-12-01T01:48:30Z 15e1ed2f96632f12 z3ff_541             r3 unsat        0.05s rss=39.9MiB
+2026-12-01T01:48:31Z 23af7940c59c183d z3ff_541             r3 sat          0.05s rss=39.8MiB model=ok
+2026-12-01T01:48:31Z 2e8df6417e545459 z3ff_541             r3 sat          0.23s rss=44.6MiB model=ok
+2026-12-01T01:48:31Z 2588d261d18c586d z3ff_541             r3 unsat        0.63s rss=49.5MiB
+2026-12-01T01:48:31Z 40d8d1219a39972f z3ff_541             r3 sat          0.04s rss=39.3MiB model=ok
+2026-12-01T01:48:32Z 5cfe522eca0b519a z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:32Z 495e93b52d2a8b81 z3ff_541             r3 unsat        0.36s rss=44.4MiB
+2026-12-01T01:48:32Z 736f681cb93ad80e z3ff_541             r3 unsat        0.05s rss=43.0MiB
+2026-12-01T01:48:32Z 8814fe3051c72911 z3ff_541             r3 sat          0.07s rss=42.8MiB model=ok
+2026-12-01T01:48:33Z 90306ed8acdb8425 z3ff_541             r3 sat          0.04s rss=39.3MiB model=ok
+2026-12-01T01:48:33Z 9206d83a92c7ac1d z3ff_541             r3 unsat        0.08s rss=41.3MiB
+2026-12-01T01:48:36Z 213baba5f0075855 z3ff_541             r3 sat          5.05s rss=245.3MiB model=ok
+2026-12-01T01:48:40Z 9a862ae577d53b0d z3ff_541             r3 unsat        6.67s rss=256.6MiB
+2026-12-01T01:48:40Z bd9963f8e1091791 z3ff_541             r3 sat          0.11s rss=42.9MiB model=ok
+2026-12-01T01:48:41Z c015ccfa7837c3dd z3ff_541             r3 sat          0.15s rss=44.2MiB model=ok
+2026-12-01T01:48:41Z c928aa7494a610c5 z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:41Z caf0e5d57b8b6559 z3ff_541             r3 sat          0.05s rss=39.3MiB model=ok
+2026-12-01T01:48:41Z cbafb47d21f64996 z3ff_541             r3 sat          0.04s rss=39.3MiB model=ok
+2026-12-01T01:48:42Z d345bafc65845284 z3ff_541             r3 sat          0.19s rss=42.9MiB model=ok
+2026-12-01T01:48:42Z da4e642c7c7c06f4 z3ff_541             r3 sat          0.04s rss=39.3MiB model=ok
+2026-12-01T01:48:42Z f0437e082772b069 z3ff_541             r3 sat          0.11s rss=43.1MiB model=ok
+2026-12-01T01:48:44Z b8442205dd3f13b3 z3ff_541             r3 unsat        7.91s rss=117.6MiB
+2026-12-01T01:48:44Z 02007c24ad0d4f0d z3ff_541             r3 unsat        0.05s rss=40.5MiB
+2026-12-01T01:48:45Z 084cc19562f43045 z3ff_541             r3 unsat        0.16s rss=43.8MiB
+2026-12-01T01:48:45Z 0a00cc5816fa8a39 z3ff_541             r3 unsat        0.05s rss=40.1MiB
+2026-12-01T01:48:45Z 0dd5fbb2df2f0663 z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:45Z 140fa76b629c400a z3ff_541             r3 unsat        0.05s rss=42.5MiB
+2026-12-01T01:48:46Z 149b27c013b355d7 z3ff_541             r3 unsat        0.06s rss=42.9MiB
+2026-12-01T01:48:46Z 1e234da78eeab663 z3ff_541             r3 unsat        0.34s rss=46.2MiB
+2026-12-01T01:48:46Z 1eec9b7c15935f3b z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:47Z 1f9f4c1d0f64c257 z3ff_541             r3 unsat        0.05s rss=42.9MiB
+2026-12-01T01:48:47Z f500b5f4366f0754 z3ff_541             r3 unsat        4.24s rss=293.1MiB
+2026-12-01T01:48:47Z 222aa65287fe201c z3ff_541             r3 unsat        0.05s rss=40.0MiB
+2026-12-01T01:48:47Z 237a4f03fcca3815 z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:47Z 25990507c32e461b z3ff_541             r3 unsat        0.05s rss=40.5MiB
+2026-12-01T01:48:47Z 280421d7c7153c1b z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:48Z 2865dc57f70d4354 z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:48Z 2cc3fd6098bb6bf6 z3ff_541             r3 unsat        0.05s rss=39.3MiB
+2026-12-01T01:48:48Z 2cfb11a80ca92cca z3ff_541             r3 unsat        0.05s rss=40.3MiB
+2026-12-01T01:48:48Z 2f7ea87f8d9abc2c z3ff_541             r3 unsat        0.14s rss=43.7MiB
+2026-12-01T01:48:48Z 37621b7e1f01e621 z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:48Z 4124d42fdc587385 z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:48Z 44e3dd768c18a258 z3ff_541             r3 unsat        0.04s rss=42.4MiB
+2026-12-01T01:48:49Z 490e3e08a29c41dc z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:49Z 47d9e68951c77a43 z3ff_541             r3 unsat        0.07s rss=43.2MiB
+2026-12-01T01:48:49Z 4ab41d6aec181ae7 z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:49Z 5330a294eaae60cf z3ff_541             r3 unsat        0.05s rss=42.8MiB
+2026-12-01T01:48:49Z 4e86420e38fc56f3 z3ff_541             r3 unsat        0.34s rss=49.9MiB
+2026-12-01T01:48:49Z 54bdc709bcee80f9 z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:50Z 577e936162f8e9af z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:50Z 58334897a7bcb240 z3ff_541             r3 unsat        0.04s rss=39.4MiB
+2026-12-01T01:48:50Z 5916b7d15601b7a2 z3ff_541             r3 unsat        0.05s rss=42.4MiB
+2026-12-01T01:48:50Z 5a56724bc06bb05a z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:50Z 5d4dc5b29cb9aad6 z3ff_541             r3 unsat        0.04s rss=39.4MiB
+2026-12-01T01:48:50Z 5eb4110253e963fc z3ff_541             r3 unsat        0.05s rss=42.8MiB
+2026-12-01T01:48:50Z 5ff2e1c1ddd836e0 z3ff_541             r3 unsat        0.04s rss=42.3MiB
+2026-12-01T01:48:51Z 6514060edbd84f66 z3ff_541             r3 unsat        0.05s rss=40.1MiB
+2026-12-01T01:48:51Z 6686c98f7889eeb5 z3ff_541             r3 unsat        0.24s rss=46.6MiB
+2026-12-01T01:48:51Z 6fe25eff0c1dcc2a z3ff_541             r3 unsat        0.04s rss=42.3MiB
+2026-12-01T01:48:51Z 70678c06e591e1f7 z3ff_541             r3 unsat        0.05s rss=40.0MiB
+2026-12-01T01:48:51Z 71d241a35c359710 z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:51Z 7382e1f814d8ed36 z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:52Z 71fd89ef3b707206 z3ff_541             r3 sat          0.20s rss=43.7MiB model=ok
+2026-12-01T01:48:52Z 7f912d4f83263684 z3ff_541             r3 unsat        0.05s rss=40.1MiB
+2026-12-01T01:48:52Z 8326d398e09dc20c z3ff_541             r3 unsat        0.07s rss=43.4MiB
+2026-12-01T01:48:52Z 83409b7da80c0f44 z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:52Z 9198ac2d788b504f z3ff_541             r3 unsat        0.05s rss=42.4MiB
+2026-12-01T01:48:52Z 9aabeee583929dca z3ff_541             r3 unsat        0.05s rss=42.3MiB
+2026-12-01T01:48:52Z 9e79ca57f402ba07 z3ff_541             r3 sat          0.08s rss=42.8MiB model=ok
+2026-12-01T01:48:52Z a093eeb5edb029b7 z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:53Z a2c6d4b17c1f6596 z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:53Z a708841702f96722 z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:53Z a181213f116669c8 z3ff_541             r3 unsat        0.44s rss=47.6MiB
+2026-12-01T01:48:53Z ae17bd3f6b2b3107 z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:54Z af6e72970e0ccea1 z3ff_541             r3 sat          0.11s rss=43.6MiB model=ok
+2026-12-01T01:48:54Z ac261b2b8e7c176a z3ff_541             r3 unsat        0.54s rss=44.7MiB
+2026-12-01T01:48:54Z af87d2a4418fad17 z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:54Z afe5524e1b7318f0 z3ff_541             r3 unsat        0.19s rss=46.1MiB
+2026-12-01T01:48:54Z b04ba52ca0ca6ab4 z3ff_541             r3 unsat        0.06s rss=40.4MiB
+2026-12-01T01:48:54Z b62357d814d47c90 z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:55Z baa68c0eee90e96f z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:55Z c22362db7ced4753 z3ff_541             r3 unsat        0.06s rss=43.2MiB
+2026-12-01T01:48:55Z bf2f436b88bc5a48 z3ff_541             r3 unsat        0.18s rss=46.2MiB
+2026-12-01T01:48:55Z c2256cbda0e64294 z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:55Z c470eed16811e7d6 z3ff_541             r3 unsat        0.05s rss=39.3MiB
+2026-12-01T01:48:55Z cc200cf1c152a52d z3ff_541             r3 unsat        0.05s rss=40.5MiB
+2026-12-01T01:48:55Z ce28400427e539f7 z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:56Z cf274a72472df06e z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:56Z d071bdaad1a36b57 z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:56Z d91a1624240dc5b5 z3ff_541             r3 unsat        0.05s rss=40.0MiB
+2026-12-01T01:48:56Z da8d2031b8bfde7c z3ff_541             r3 unsat        0.05s rss=40.5MiB
+2026-12-01T01:48:56Z df1cf9762ac74b56 z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:56Z df6de19c949d3b34 z3ff_541             r3 sat          0.05s rss=42.7MiB model=ok
+2026-12-01T01:48:56Z ea800dc9bea44295 z3ff_541             r3 unsat        0.05s rss=40.6MiB
+2026-12-01T01:48:57Z edcbdbf292ecf839 z3ff_541             r3 unsat        0.05s rss=42.5MiB
+2026-12-01T01:48:57Z ee6706d10ece89b7 z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:57Z f1fb2c89f3f97331 z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:57Z f6b7452ea69688b9 z3ff_541             r3 unsat        0.04s rss=39.3MiB
+2026-12-01T01:48:57Z f43a24586cd7abde z3ff_541             r3 unsat        0.19s rss=46.1MiB
+2026-12-01T01:48:57Z fbeef3a8566b09ac z3ff_541             r3 unsat        0.05s rss=42.6MiB
+2026-12-01T01:48:57Z f7f56aa86196349d z3ff_541             r3 unsat        0.13s rss=43.6MiB
+2026-12-01T01:48:58Z ff8d5c20977f594e z3ff_541             r3 unsat        0.34s rss=46.2MiB
+2026-12-01T01:50:14Z 7351af7a7b0d87d7 z3ff_541             r3 unsat      102.20s rss=1469.5MiB
+2026-12-01T01:50:14Z ALL DONE (z541 (z3ff_541)). Results: /home/d3vksy/z3-ff-determinism-eval/out/z541

@@ -1,0 +1,2100 @@
+{
+ "schema": "ffeval-run/1",
+ "experiment": "main",
+ "source": {
+  "version": "2026-12-01.1",
+  "sha256": "01f6c76c0f986bb18e38c9bbcf082d407f551a226b2b99d566918dc8cff6d754",
+  "files": {
+   "__init__.py": "17b53e659d286f23b1176151683d6f6e5ffa7b508d66f8f6804cd9667bea387c",
+   "__main__.py": "13a1a5b340cdcfc1902b62be90e508c7c71886000d5bf087e7854aadf09fb35e",
+   "calibration.py": "2b4e8217ad208d9c38642f27823f034ec5d67b27e8fdb3006eddc2d6f8895c40",
+   "certify.py": "1082e72cefb7928ed2c97e7bf7601c1c05ca41bb9dd0673e5071e7a62cad09e7",
+   "cli.py": "b3b197229d49d66c53779eff486a7b07a23010987a09f14f176b07d9bb1d0bdb",
+   "config.py": "f6ffec604fe8d7c4ba2274d6c2ee8191cee73eb8b4b51ee1044efebbb388910e",
+   "execute.py": "224fb90044cc15b7143eddb0a75b4f503e43b927f0b0efddd0c4430db0eee360",
+   "machine.py": "8bcdb2ef970cce96ddcd40b5ed409d7d0235c519573ea16a9fd945ceb32de473",
+   "modelcheck.py": "352f125aac9acf47b2cde8266cb312847d9b50505e9f31e7384cf645ff98d491",
+   "queries.py": "a4e4d17d6c730c0d62d4d39d7beb291989a481ba752598961625926351e553e6",
+   "r1cs.py": "9febc517daf3f9c3fb9512af58b06c1639ec75ae14fd72bffd507d6b65b292b0",
+   "runner.py": "387e77af6400e2b0b6553444704f4b1ecbbacc30df195d05177fc42fda818992",
+   "selftest.py": "927e0f853066b6dac4ca122976c8e054db570273405b8269ed90526e2493a85e",
+   "summary.py": "b5effcd057ed201e093bf0f3481b67cfa9b5f7cb2e309380f01971f7f946ab47",
+   "tools.py": "0ab19631557a429d95c352d596cbd2858c8c4b79248b092ed88d6522c1532b57",
+   "util.py": "be1ba09c4ae2d564a158a790f9b9acfb7546166503e2826c62ad027eea13f2a1"
+  },
+  "git_commit": null,
+  "argv": [
+   "main"
+  ]
+ },
+ "source_history": [
+  {
+   "version": "2026-12-01.1",
+   "sha256": "c619beec21526b62528cb8fb580470656793bea5dffe54a1c11476b18ab5195f",
+   "git_commit": null,
+   "first_used_utc": "2026-11-30T14:07:37+00:00"
+  },
+  {
+   "version": "2026-12-01.1",
+   "sha256": "01f6c76c0f986bb18e38c9bbcf082d407f551a226b2b99d566918dc8cff6d754",
+   "git_commit": null,
+   "first_used_utc": "2026-12-01T13:02:37+00:00"
+  }
+ ],
+ "parameters": {
+  "timeout_s": 300.0,
+  "mem_limit_mib_rlimit_as": 8192,
+  "reps": 3,
+  "seed": 20261107,
+  "jobs": 3,
+  "jobs_requested": "auto",
+  "pin_cpu": true,
+  "core_dumps": "soft RLIMIT_CORE = 1 for every solver process",
+  "design": "per query: all configurations back to back on one pinned CPU, order shuffled with random.Random('<seed>:<query_id>:<run>'); run 1 for every pair, runs 2..reps only for pairs solved in run 1; (get-model) appended to a temporary copy",
+  "status_rules": "timeout (killed by runner) > memout (OOM text, or signal death with peak RSS/VM >= 90% of the limit) > sat/unsat/unknown (first output line) > error > crash > other",
+  "main_configs": [
+   "z3ff",
+   "z3ff_nouniq",
+   "cvc5ff_gb",
+   "cvc5ff_split",
+   "cvc5ff_split_bitsum"
+  ],
+  "ablation_configs": [
+   "z3ff_nobit",
+   "z3ff_alloff"
+  ],
+  "ablation_base": "z3ff",
+  "ffcert": {
+   "first_attempt": "(ff-certify)",
+   "retry_after_budget": "(ff-certify :timeout 60000 :max_steps 20000000 :max_terms 65536 :max_nodes 100000)",
+   "max_input_equations": 4096,
+   "wall_limit_s": 300.0,
+   "skip_rest_after_n_budget_outputs": 3,
+   "sub_query": "query without its output-difference assertion, plus (y1 - y2) * t = 1 for one output pair; one sub-query per output",
+   "control": "the same on queries answered sat (no query may be fully certified)"
+  },
+  "cpus_used_for_solvers": [
+   3,
+   2,
+   1
+  ],
+  "configs": [
+   "z3ff",
+   "z3ff_nouniq",
+   "cvc5ff_gb",
+   "cvc5ff_split",
+   "cvc5ff_split_bitsum",
+   "z3ff_nobit",
+   "z3ff_alloff"
+  ],
+  "commands": {
+   "z3ff": "<z3> -smt2 <query>",
+   "z3ff_nouniq": "<z3> smt.ff.unique=false -smt2 <query>",
+   "cvc5ff_gb": "<cvc5> --produce-models <query>",
+   "cvc5ff_split": "<cvc5> --produce-models --ff-solver=split <query>",
+   "cvc5ff_split_bitsum": "<cvc5> --produce-models --ff-solver=split --ff-bitsum <query>",
+   "z3ff_nobit": "<z3> smt.ff.bit_propagation=false smt.ff.bit_bounds=false -smt2 <query>",
+   "z3ff_alloff": "<z3> smt.ff.basis_cache=false smt.ff.batch=false smt.ff.bit_bounds=false smt.ff.bit_propagation=false smt.ff.compact_encoding=false smt.ff.compact_retry=false smt.ff.disjunctive_bits=false smt.ff.f4=false smt.ff.factor_split=false smt.ff.gm_pairs=false smt.ff.model_search=false smt.ff.root_split=false smt.ff.sparse_witness=false smt.ff.sugar_pairs=false smt.ff.tiny=false smt.ff.unique=false -smt2 <query>"
+  },
+  "ablation_scope": "queries solved by z3ff in run 1: 104"
+ },
+ "environment": {
+  "recorded_at_utc": "2026-12-01T13:02:37+00:00",
+  "host_string": "kcse-vm.us-central1-a.c.z3-solver.internal|Intel(R) Xeon(R) CPU @ 2.80GHz|7.0.0-1018-gcp",
+  "hostname": "kcse-vm.us-central1-a.c.z3-solver.internal",
+  "os": {
+   "sysname": "Linux",
+   "kernel_release": "7.0.0-1018-gcp",
+   "kernel_version": "#20~24.04.1-Ubuntu SMP PREEMPT Fri Nov 13 17:31:51 UTC 2026",
+   "machine": "x86_64",
+   "platform": "Linux-7.0.0-1018-gcp-x86_64-with-glibc2.39",
+   "libc": "glibc 2.39",
+   "os_release": {
+    "PRETTY_NAME": "Ubuntu 24.04.5 LTS",
+    "NAME": "Ubuntu",
+    "VERSION_ID": "24.04",
+    "VERSION": "24.04.5 LTS (Noble Numbat)",
+    "ID": "ubuntu"
+   }
+  },
+  "python": {
+   "version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+   "executable": "/usr/bin/python3",
+   "implementation": "CPython"
+  },
+  "cpu": {
+   "model_name": "Intel(R) Xeon(R) CPU @ 2.80GHz",
+   "vendor": "GenuineIntel",
+   "architecture": "x86_64",
+   "logical_cpus": 4,
+   "logical_cpus_in_proc_cpuinfo": 4,
+   "allowed_cpus": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "physical_cores_allowed": 4,
+   "one_logical_cpu_per_core": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "sockets": 1,
+   "cores_seen_in_cpuinfo": 4,
+   "mhz_first_cpu": "2799.998",
+   "bogomips": "5599.99",
+   "cache_cpu0": [
+    "L1 Data 32K",
+    "L1 Instruction 32K",
+    "L2 Unified 1024K",
+    "L3 Unified 33792K"
+   ],
+   "selected_flags": [
+    "avx",
+    "avx2",
+    "avx512f",
+    "bmi2",
+    "adx",
+    "aes",
+    "sse4_2",
+    "ht",
+    "hypervisor"
+   ],
+   "scaling_governor_cpu0": "",
+   "cpuinfo_max_freq_khz_cpu0": "",
+   "smt_active": "0",
+   "lscpu": [
+    "Architecture:                            x86_64",
+    "CPU op-mode(s):                          32-bit, 64-bit",
+    "Address sizes:                           46 bits physical, 48 bits virtual",
+    "Byte Order:                              Little Endian",
+    "CPU(s):                                  4",
+    "On-line CPU(s) list:                     0-3",
+    "Vendor ID:                               GenuineIntel",
+    "Model name:                              Intel(R) Xeon(R) CPU @ 2.80GHz",
+    "CPU family:                              6",
+    "Model:                                   85",
+    "Thread(s) per core:                      1",
+    "Core(s) per socket:                      4",
+    "Socket(s):                               1",
+    "Stepping:                                7",
+    "BogoMIPS:                                5599.99",
+    "Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm avx512f avx512dq rdseed adx smap clflushopt clwb avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves arat avx512_vnni md_clear arch_capabilities",
+    "Hypervisor vendor:                       KVM",
+    "Virtualization type:                     full",
+    "L1d cache:                               128 KiB (4 instances)",
+    "L1i cache:                               128 KiB (4 instances)",
+    "L2 cache:                                4 MiB (4 instances)",
+    "L3 cache:                                33 MiB (1 instance)",
+    "NUMA node(s):                            1",
+    "NUMA node0 CPU(s):                       0-3",
+    "Vulnerability Gather data sampling:      Not affected",
+    "Vulnerability Ghostwrite:                Not affected",
+    "Vulnerability Indirect target selection: Mitigation; Aligned branch/return thunks",
+    "Vulnerability Itlb multihit:             Not affected",
+    "Vulnerability L1tf:                      Not affected",
+    "Vulnerability Mds:                       Not affected",
+    "Vulnerability Meltdown:                  Not affected",
+    "Vulnerability Mmio stale data:           Vulnerable: Clear CPU buffers attempted, no microcode; SMT Host state unknown",
+    "Vulnerability Old microcode:             Not affected",
+    "Vulnerability Reg file data sampling:    Not affected",
+    "Vulnerability Retbleed:                  Mitigation; Enhanced IBRS",
+    "Vulnerability Spec rstack overflow:      Not affected",
+    "Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl",
+    "Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization",
+    "Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop",
+    "Vulnerability Srbds:                     Not affected",
+    "Vulnerability Tsa:                       Not affected",
+    "Vulnerability Tsx async abort:           Vulnerable: Clear CPU buffers attempted, no microcode; SMT Host state unknown",
+    "Vulnerability Vmscape:                   Not affected"
+   ]
+  },
+  "memory": {
+   "MemTotal_kB": 65840664,
+   "MemAvailable_kB": 64781728,
+   "SwapTotal_kB": 0,
+   "SwapFree_kB": 0,
+   "MemTotal_GiB": 62.79,
+   "MemAvailable_GiB": 61.78,
+   "cgroup_memory_limit_bytes": null,
+   "transparent_hugepage": "always [madvise] never",
+   "overcommit_memory": "0",
+   "cgroup_cpu_max": ""
+  },
+  "virtualization": {
+   "systemd_detect_virt": "google",
+   "hypervisor_flag": true,
+   "dmi": {
+    "sys_vendor": "Google",
+    "product_name": "Google Compute Engine",
+    "chassis_vendor": "Google",
+    "bios_vendor": "Google"
+   },
+   "sys_hypervisor_type": "",
+   "dockerenv": false
+  },
+  "disk_workdir": {
+   "path": "/home/d3vksy/z3-ff-determinism-eval/work",
+   "total_GiB": 47.4,
+   "free_GiB": 38.2
+  },
+  "load_average": [
+   0.27587890625,
+   0.15283203125,
+   0.052734375
+  ],
+  "uptime_s": "351.59",
+  "rlimits_of_runner": {
+   "RLIMIT_AS": [
+    -1,
+    -1
+   ],
+   "RLIMIT_DATA": [
+    -1,
+    -1
+   ],
+   "RLIMIT_STACK": [
+    8388608,
+    -1
+   ],
+   "RLIMIT_NOFILE": [
+    1024,
+    1048576
+   ],
+   "RLIMIT_NPROC": [
+    238511,
+    238511
+   ],
+   "RLIMIT_CORE": [
+    0,
+    -1
+   ]
+  },
+  "parallel_capacity": {
+   "auto_jobs": 3,
+   "limit_by_memory": 6,
+   "limit_by_cores": 3,
+   "auto_cap": 4,
+   "memory_available_gib": 61.78,
+   "physical_cores": 4,
+   "fast_cores": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "cores_fastest_first": [
+    3,
+    2,
+    1,
+    0
+   ],
+   "cpuinfo_max_freq_khz": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+   }
+  },
+  "in_container": false
+ },
+ "hosts_seen": [
+  {
+   "first_seen_utc": "2026-11-30T14:07:37+00:00",
+   "host_string": "kcse-vm.us-central1-a.c.z3-solver.internal|Intel(R) Xeon(R) CPU @ 2.80GHz|7.0.0-1018-gcp",
+   "cpu_model": "Intel(R) Xeon(R) CPU @ 2.80GHz",
+   "mem_total_gib": 62.79
+  }
+ ],
+ "events": [
+  {
+   "time_utc": "2026-11-30T14:07:37+00:00",
+   "event": "start",
+   "detail": "check",
+   "version": "2026-12-01.1"
+  },
+  {
+   "time_utc": "2026-11-30T14:08:07+00:00",
+   "event": "check_ok"
+  },
+  {
+   "time_utc": "2026-11-30T14:24:33+00:00",
+   "event": "start",
+   "detail": "main",
+   "version": "2026-12-01.1"
+  },
+  {
+   "time_utc": "2026-11-30T23:31:34+00:00",
+   "event": "stage1_done"
+  },
+  {
+   "time_utc": "2026-11-30T23:35:33+00:00",
+   "event": "ffcert_done"
+  },
+  {
+   "time_utc": "2026-11-30T23:55:13+00:00",
+   "event": "stage2_done"
+  },
+  {
+   "time_utc": "2026-12-01T00:23:08+00:00",
+   "event": "ablation_done"
+  },
+  {
+   "time_utc": "2026-12-01T00:23:08+00:00",
+   "event": "all_done"
+  },
+  {
+   "time_utc": "2026-12-01T13:02:37+00:00",
+   "event": "start",
+   "detail": "main",
+   "version": "2026-12-01.1"
+  },
+  {
+   "time_utc": "2026-12-01T13:02:41+00:00",
+   "event": "stage1_done"
+  },
+  {
+   "time_utc": "2026-12-01T13:02:41+00:00",
+   "event": "ffcert_done"
+  },
+  {
+   "time_utc": "2026-12-01T13:02:41+00:00",
+   "event": "stage2_done"
+  },
+  {
+   "time_utc": "2026-12-01T13:02:41+00:00",
+   "event": "ablation_done"
+  },
+  {
+   "time_utc": "2026-12-01T13:02:42+00:00",
+   "event": "all_done"
+  }
+ ],
+ "preflight": {
+  "fatal": [],
+  "warnings": []
+ },
+ "tools": {
+  "z3": {
+   "source": "PyPI z3-solver 5.3.3.0 wheel",
+   "wheel": "z3_solver-5.3.3.0-py3-none-manylinux_2_27_x86_64.whl",
+   "wheel_sha256": "0431023a82278dab706c02a320f63178ee0755fb8f10a5c980f0bfe3c84f6f96",
+   "path": "/home/d3vksy/z3-ff-determinism-eval/work/tools/z3-5.3.3",
+   "expected_binary_sha256": "f6aa070c73728253a404a4a6f3f97b6d5306f61c215150f3ccaaaa709b326470",
+   "binary_sha256": "f6aa070c73728253a404a4a6f3f97b6d5306f61c215150f3ccaaaa709b326470",
+   "version_output": "Z3 version 5.3.3 - 64 bit"
+  },
+  "cvc5": {
+   "source": "cvc5 1.4.2 official release (GPL, static, CoCoA)",
+   "zip": "cvc5-Linux-x86_64-static-gpl.zip",
+   "zip_sha256": "bcfc59e9a5ca8bfe2891bd024faa08bc86e48d79b5705f781b6f5738eeda13ad",
+   "path": "/home/d3vksy/z3-ff-determinism-eval/work/tools/cvc5-1.4.2",
+   "expected_binary_sha256": "754bc9abb49bcd2ae095bf07a9ba2f68759bf0f232e71f601ac642f802a59fc8",
+   "binary_sha256": "754bc9abb49bcd2ae095bf07a9ba2f68759bf0f232e71f601ac642f802a59fc8",
+   "version_output": [
+    "cvc5 1.4.2 [git 282d5e0 on branch HEAD]",
+    "compiled as a unrestricted build with GCC version 11.4.0 on Oct  8 2026 01:43:29",
+    "",
+    "Copyright (c) 2009-2026 by the authors and their institutional"
+   ],
+   "show_config_cocoa": [
+    "cocoa         : yes"
+   ]
+  },
+  "ff_certificate_checker": {
+   "source": "Z3 5.3.3 sdist core/scripts/ff_certificate.py",
+   "path": "/home/d3vksy/z3-ff-determinism-eval/work/tools/ff_certificate.py",
+   "sha256": "f407434e934dd57abd7860cb41ed8f249a22d7ee1c561c34a3d5a30c6dc27c92"
+  }
+ },
+ "bundle": {
+  "path": "/home/d3vksy/z3-ff-determinism-eval/data/r1cs_bundle.tar.gz",
+  "sha256": "0f310c3f943e2af27a47f55c129013cc70579ee13e8a3b5f0783f8b1ecc1e4fa",
+  "queries_in_table": 170,
+  "queries_available": 170,
+  "queries_missing_from_bundle": [],
+  "entries_not_in_table": [],
+  "queries_rebuilt_now": 0,
+  "rebuild_seconds": 0.0,
+  "note": "every available query file matches its SHA-256 in data/queries.csv"
+ },
+ "progress": {
+  "updated_at_utc": "2026-12-01T13:02:42+00:00",
+  "result_rows": 2342,
+  "runs_this_invocation": 0,
+  "seconds_this_invocation": 4.6
+ },
+ "selftest": {
+  "time_utc": "2026-12-01T13:02:37+00:00",
+  "cases": [
+   {
+    "query": "selftest_sat_sqrt",
+    "config": "z3ff",
+    "expected": "sat",
+    "status": "sat",
+    "model_check": "ok",
+    "wall_s": "0.0341",
+    "ok": true
+   },
+   {
+    "query": "selftest_sat_sqrt",
+    "config": "z3ff_nouniq",
+    "expected": "sat",
+    "status": "sat",
+    "model_check": "ok",
+    "wall_s": "0.0338",
+    "ok": true
+   },
+   {
+    "query": "selftest_sat_sqrt",
+    "config": "cvc5ff_gb",
+    "expected": "sat",
+    "status": "sat",
+    "model_check": "ok",
+    "wall_s": "0.0131",
+    "ok": true
+   },
+   {
+    "query": "selftest_sat_sqrt",
+    "config": "cvc5ff_split",
+    "expected": "sat",
+    "status": "sat",
+    "model_check": "ok",
+    "wall_s": "0.0337",
+    "ok": true
+   },
+   {
+    "query": "selftest_sat_sqrt",
+    "config": "cvc5ff_split_bitsum",
+    "expected": "sat",
+    "status": "sat",
+    "model_check": "ok",
+    "wall_s": "0.0339",
+    "ok": true
+   },
+   {
+    "query": "selftest_sat_sqrt",
+    "config": "z3ff_nobit",
+    "expected": "sat",
+    "status": "sat",
+    "model_check": "ok",
+    "wall_s": "0.0340",
+    "ok": true
+   },
+   {
+    "query": "selftest_sat_sqrt",
+    "config": "z3ff_alloff",
+    "expected": "sat",
+    "status": "sat",
+    "model_check": "ok",
+    "wall_s": "0.0340",
+    "ok": true
+   },
+   {
+    "query": "selftest_unsat_square",
+    "config": "z3ff",
+    "expected": "unsat",
+    "status": "unsat",
+    "model_check": "na",
+    "wall_s": "0.0339",
+    "ok": true
+   },
+   {
+    "query": "selftest_unsat_square",
+    "config": "z3ff_nouniq",
+    "expected": "unsat",
+    "status": "unsat",
+    "model_check": "na",
+    "wall_s": "0.0338",
+    "ok": true
+   },
+   {
+    "query": "selftest_unsat_square",
+    "config": "cvc5ff_gb",
+    "expected": "unsat",
+    "status": "unsat",
+    "model_check": "na",
+    "wall_s": "0.0234",
+    "ok": true
+   },
+   {
+    "query": "selftest_unsat_square",
+    "config": "cvc5ff_split",
+    "expected": "unsat",
+    "status": "unsat",
+    "model_check": "na",
+    "wall_s": "0.0232",
+    "ok": true
+   },
+   {
+    "query": "selftest_unsat_square",
+    "config": "cvc5ff_split_bitsum",
+    "expected": "unsat",
+    "status": "unsat",
+    "model_check": "na",
+    "wall_s": "0.0233",
+    "ok": true
+   },
+   {
+    "query": "selftest_unsat_square",
+    "config": "z3ff_nobit",
+    "expected": "unsat",
+    "status": "unsat",
+    "model_check": "na",
+    "wall_s": "0.0338",
+    "ok": true
+   },
+   {
+    "query": "selftest_unsat_square",
+    "config": "z3ff_alloff",
+    "expected": "unsat",
+    "status": "unsat",
+    "model_check": "na",
+    "wall_s": "0.0341",
+    "ok": true
+   },
+   {
+    "query": "selftest_unsat_num2bits3",
+    "config": "z3ff",
+    "expected": "unsat",
+    "status": "unsat",
+    "model_check": "na",
+    "wall_s": "0.0339",
+    "ok": true
+   },
+   {
+    "query": "selftest_unsat_num2bits3",
+    "config": "z3ff_nouniq",
+    "expected": "unsat",
+    "status": "unsat",
+    "model_check": "na",
+    "wall_s": "0.0338",
+    "ok": true
+   },
+   {
+    "query": "selftest_unsat_num2bits3",
+    "config": "cvc5ff_gb",
+    "expected": "unsat",
+    "status": "unsat",
+    "model_check": "na",
+    "wall_s": "0.0340",
+    "ok": true
+   },
+   {
+    "query": "selftest_unsat_num2bits3",
+    "config": "cvc5ff_split",
+    "expected": "unsat",
+    "status": "unsat",
+    "model_check": "na",
+    "wall_s": "0.0396",
+    "ok": true
+   },
+   {
+    "query": "selftest_unsat_num2bits3",
+    "config": "cvc5ff_split_bitsum",
+    "expected": "unsat",
+    "status": "unsat",
+    "model_check": "na",
+    "wall_s": "0.0446",
+    "ok": true
+   },
+   {
+    "query": "selftest_unsat_num2bits3",
+    "config": "z3ff_nobit",
+    "expected": "unsat",
+    "status": "unsat",
+    "model_check": "na",
+    "wall_s": "0.0344",
+    "ok": true
+   },
+   {
+    "query": "selftest_unsat_num2bits3",
+    "config": "z3ff_alloff",
+    "expected": "unsat",
+    "status": "unsat",
+    "model_check": "na",
+    "wall_s": "0.0342",
+    "ok": true
+   }
+  ],
+  "ok": true,
+  "model_checker": {
+   "right_model": "ok",
+   "wrong_value": "invalid:line 6",
+   "equal_outputs": "invalid:line 8",
+   "missing_value": "incomplete:w1_1",
+   "no_model": "no_model"
+  },
+  "timeout_kill": {
+   "killed_timeout": true,
+   "wall_s": 1.0
+  },
+  "certificate": {
+   "selftest_unsat_square": {
+    "result": "certificate",
+    "check": "valid",
+    "tampered_check": "rejected"
+   },
+   "selftest_sat_sqrt": {
+    "result": "no_refutation"
+   }
+  },
+  "problems": []
+ },
+ "calibration_at_start": {
+  "per_cpu": {
+   "1": {
+    "n": 3,
+    "min_s": 0.052088,
+    "median_s": 0.052952,
+    "max_s": 0.053149
+   },
+   "2": {
+    "n": 3,
+    "min_s": 0.053224,
+    "median_s": 0.053448,
+    "max_s": 0.055308
+   },
+   "3": {
+    "n": 3,
+    "min_s": 0.053937,
+    "median_s": 0.054734,
+    "max_s": 0.056299
+   }
+  },
+  "slowest_median_over_fastest": 1.051,
+  "max_over_min": 1.081
+ },
+ "ffcert": {
+  "counts_this_invocation": {},
+  "tamper_test": [
+   {
+    "query_id": "dfd34cbf7fab1626",
+    "output_index": 1,
+    "original": "valid",
+    "changed_input": "rejected",
+    "scaled_root": "rejected"
+   },
+   {
+    "query_id": "15e1ed2f96632f12",
+    "output_index": 1,
+    "original": "valid",
+    "changed_input": "rejected",
+    "scaled_root": "rejected"
+   },
+   {
+    "query_id": "5cfe522eca0b519a",
+    "output_index": 1,
+    "original": "valid",
+    "changed_input": "rejected",
+    "scaled_root": "rejected"
+   },
+   {
+    "query_id": "736f681cb93ad80e",
+    "output_index": 1,
+    "original": "valid",
+    "changed_input": "rejected",
+    "scaled_root": "rejected"
+   },
+   {
+    "query_id": "0a00cc5816fa8a39",
+    "output_index": 1,
+    "original": "valid",
+    "changed_input": "rejected",
+    "scaled_root": "rejected"
+   }
+  ]
+ },
+ "anomalies": [
+  {
+   "time_utc": "2026-11-30T23:35:33+00:00",
+   "kind": "cert_tamper",
+   "detail": "checker did not reject a changed certificate: [{'query_id': '15e1ed2f96632f12', 'output_index': 1, 'original': 'valid', 'tampered': 'valid', 'detail': 'valid polynomial refutation (0.017s)'}, {'query_id': '5cfe522eca0b519a', 'output_index': 1, 'original': 'valid', 'tampered': 'valid', 'detail': 'valid polynomial refutation (0.008s)'}]"
+  }
+ ],
+ "summary": {
+  "computed_at_utc": "2026-12-01T13:02:42+00:00",
+  "per_config": {
+   "z3ff": {
+    "queries_run": 170,
+    "status_counts_run1": {
+     "unsat": 86,
+     "memout": 35,
+     "timeout": 31,
+     "sat": 18
+    },
+    "sat_meaningful": 13,
+    "sat_structural_free_output": 5,
+    "solved": 104,
+    "solved_without_structural_sat": 99,
+    "par2_s": 233.732,
+    "inconsistent_across_runs": [],
+    "model_checks": {
+     "ok": 54
+    }
+   },
+   "z3ff_nouniq": {
+    "queries_run": 170,
+    "status_counts_run1": {
+     "unsat": 86,
+     "memout": 35,
+     "timeout": 31,
+     "sat": 18
+    },
+    "sat_meaningful": 13,
+    "sat_structural_free_output": 5,
+    "solved": 104,
+    "solved_without_structural_sat": 99,
+    "par2_s": 233.725,
+    "inconsistent_across_runs": [],
+    "model_checks": {
+     "ok": 54
+    }
+   },
+   "cvc5ff_gb": {
+    "queries_run": 170,
+    "status_counts_run1": {
+     "timeout": 70,
+     "unsat": 59,
+     "memout": 25,
+     "sat": 16
+    },
+    "sat_meaningful": 13,
+    "sat_structural_free_output": 3,
+    "solved": 75,
+    "solved_without_structural_sat": 72,
+    "par2_s": 338.509,
+    "inconsistent_across_runs": [],
+    "model_checks": {
+     "ok": 48
+    }
+   },
+   "cvc5ff_split": {
+    "queries_run": 170,
+    "status_counts_run1": {
+     "unsat": 69,
+     "timeout": 71,
+     "memout": 18,
+     "sat": 12
+    },
+    "sat_meaningful": 10,
+    "sat_structural_free_output": 2,
+    "solved": 81,
+    "solved_without_structural_sat": 79,
+    "par2_s": 315.665,
+    "inconsistent_across_runs": [],
+    "model_checks": {
+     "ok": 36
+    }
+   },
+   "cvc5ff_split_bitsum": {
+    "queries_run": 170,
+    "status_counts_run1": {
+     "unsat": 69,
+     "timeout": 71,
+     "memout": 18,
+     "sat": 12
+    },
+    "sat_meaningful": 10,
+    "sat_structural_free_output": 2,
+    "solved": 81,
+    "solved_without_structural_sat": 79,
+    "par2_s": 315.664,
+    "inconsistent_across_runs": [],
+    "model_checks": {
+     "ok": 36
+    }
+   },
+   "z3ff_nobit": {
+    "queries_run": 104,
+    "status_counts_run1": {
+     "timeout": 10,
+     "unsat": 76,
+     "sat": 18
+    },
+    "sat_meaningful": 13,
+    "sat_structural_free_output": 5,
+    "solved": 94,
+    "solved_without_structural_sat": 89,
+    "par2_s": 59.023,
+    "inconsistent_across_runs": [],
+    "model_checks": {
+     "ok": 54
+    }
+   },
+   "z3ff_alloff": {
+    "queries_run": 104,
+    "status_counts_run1": {
+     "unsat": 86,
+     "sat": 17,
+     "timeout": 1
+    },
+    "sat_meaningful": 12,
+    "sat_structural_free_output": 5,
+    "solved": 103,
+    "solved_without_structural_sat": 98,
+    "par2_s": 6.998,
+    "inconsistent_across_runs": [],
+    "model_checks": {
+     "ok": 51
+    }
+   }
+  },
+  "sat_unsat_disagreements": [],
+  "unsat_by_one_solver_only": {
+   "z3": [
+    {
+     "query_id": "2588d261d18c586d",
+     "configs": [
+      "z3ff",
+      "z3ff_nouniq"
+     ],
+     "circuit": "c1:selfxyz__self__zksecurity_second_pre_image_attacks_on_packbytesandposeidon_may_be_used_to_register_arbitrary_passports_and_dsc_certificates"
+    },
+    {
+     "query_id": "495e93b52d2a8b81",
+     "configs": [
+      "z3ff",
+      "z3ff_nouniq"
+     ],
+     "circuit": "c1:Rate-Limiting-Nullifier__circom-rln__veridise_spammers_may_slash_themselves"
+    },
+    {
+     "query_id": "7351af7a7b0d87d7",
+     "configs": [
+      "z3ff",
+      "z3ff_nouniq"
+     ],
+     "circuit": "c1:semaphore-protocol__semaphore__veridise_no_zero_value_validation"
+    },
+    {
+     "query_id": "9a862ae577d53b0d",
+     "configs": [
+      "z3ff",
+      "z3ff_nouniq"
+     ],
+     "circuit": "c1:worm-privacy__proof-of-burn__koukyosyumei_spend_missing_range_check"
+    },
+    {
+     "query_id": "b8442205dd3f13b3",
+     "configs": [
+      "z3ff",
+      "z3ff_nouniq"
+     ],
+     "circuit": "c1:Unirep__Unirep__veridise_missing_range_checks_on_comparison_circuits"
+    },
+    {
+     "query_id": "f500b5f4366f0754",
+     "configs": [
+      "z3ff",
+      "z3ff_nouniq"
+     ],
+     "circuit": "c1:selfxyz__self__zksecurity_missing_boolean_constraints_in_the_merkle_tree_path_leads_to_an_attacker_being_able_to_craft_a_fake_merkle_proof_for_an_arbitrary_leaf"
+    },
+    {
+     "query_id": "084cc19562f43045",
+     "configs": [
+      "z3ff",
+      "z3ff_nouniq"
+     ],
+     "circuit": "b1:circomlibex/BinSum@binsum@circomlib_32_5"
+    },
+    {
+     "query_id": "1e234da78eeab663",
+     "configs": [
+      "z3ff",
+      "z3ff_nouniq"
+     ],
+     "circuit": "b1:circomlibex/SMTHash2@smthash_poseidon@circomlib"
+    },
+    {
+     "query_id": "2f7ea87f8d9abc2c",
+     "configs": [
+      "z3ff",
+      "z3ff_nouniq"
+     ],
+     "circuit": "b1:circomlibex/BinSum@binsum@circomlib_32_2"
+    },
+    {
+     "query_id": "47d9e68951c77a43",
+     "configs": [
+      "z3ff",
+      "z3ff_nouniq"
+     ],
+     "circuit": "b1:circomlibex/Num2Bits@bitify@circomlib_16"
+    },
+    {
+     "query_id": "4e86420e38fc56f3",
+     "configs": [
+      "z3ff",
+      "z3ff_nouniq"
+     ],
+     "circuit": "b1:circomlibex/SMTProcessorLevel@smtprocessorlevel@circomlib"
+    },
+    {
+     "query_id": "a181213f116669c8",
+     "configs": [
+      "z3ff",
+      "z3ff_nouniq"
+     ],
+     "circuit": "b1:circomlibex/SMTHash1@smthash_poseidon@circomlib"
+    },
+    {
+     "query_id": "ac261b2b8e7c176a",
+     "configs": [
+      "z3ff",
+      "z3ff_nouniq"
+     ],
+     "circuit": "b1:circomlibex/Num2Bits@bitify@circomlib_64"
+    },
+    {
+     "query_id": "afe5524e1b7318f0",
+     "configs": [
+      "z3ff",
+      "z3ff_nouniq"
+     ],
+     "circuit": "b1:circomlibex/SMTHash1@smthash_mimc@circomlib"
+    },
+    {
+     "query_id": "bf2f436b88bc5a48",
+     "configs": [
+      "z3ff",
+      "z3ff_nouniq"
+     ],
+     "circuit": "b1:circomlibex/SMTHash2@smthash_mimc@circomlib"
+    },
+    {
+     "query_id": "c22362db7ced4753",
+     "configs": [
+      "z3ff",
+      "z3ff_nouniq"
+     ],
+     "circuit": "b1:circomlibex/BinSub@binsub@circomlib_16"
+    },
+    {
+     "query_id": "f43a24586cd7abde",
+     "configs": [
+      "z3ff",
+      "z3ff_nouniq"
+     ],
+     "circuit": "b1:circomlibex/SMTVerifierLevel@smtverifierlevel@circomlib"
+    },
+    {
+     "query_id": "f7f56aa86196349d",
+     "configs": [
+      "z3ff",
+      "z3ff_nouniq"
+     ],
+     "circuit": "b1:circomlibex/Num2Bits@bitify@circomlib_32"
+    },
+    {
+     "query_id": "ff8d5c20977f594e",
+     "configs": [
+      "z3ff",
+      "z3ff_nouniq"
+     ],
+     "circuit": "b1:circomlib/Poseidon@poseidon"
+    }
+   ],
+   "cvc5": [
+    {
+     "query_id": "dc52e776d0445fee",
+     "configs": [
+      "cvc5ff_split",
+      "cvc5ff_split_bitsum"
+     ],
+     "circuit": "c1:inference-labs-inc__subnet-2-circom__koukyosyumei_clamp_comparator_overflow"
+    },
+    {
+     "query_id": "3e66a308be9b3918",
+     "configs": [
+      "cvc5ff_gb",
+      "cvc5ff_split",
+      "cvc5ff_split_bitsum"
+     ],
+     "circuit": "b1:circomlibex/Num2BitsNeg@bitify@circomlib_8"
+    },
+    {
+     "query_id": "76d303c236ca108e",
+     "configs": [
+      "cvc5ff_split",
+      "cvc5ff_split_bitsum"
+     ],
+     "circuit": "b1:circomlib/Sign@sign;b1:circomlibex/Sign@sign@circomlib"
+    },
+    {
+     "query_id": "aca2d412c0bc4610",
+     "configs": [
+      "cvc5ff_split",
+      "cvc5ff_split_bitsum"
+     ],
+     "circuit": "b1:circomlib/CompConstant@compconstant"
+    },
+    {
+     "query_id": "dfd34cbf7fab1626",
+     "configs": [
+      "cvc5ff_gb"
+     ],
+     "circuit": "b1:circomlib/BabyDbl@babyjub;b1:circomlibex/BabyDbl@babyjub@circomlib"
+    }
+   ]
+  },
+  "ffcert_per_query": {
+   "2588d261d18c586d": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 0,
+    "results": {
+     "budget": 1
+    },
+    "verdict": "not_certified"
+   },
+   "495e93b52d2a8b81": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 0,
+    "results": {
+     "budget": 1
+    },
+    "verdict": "not_certified"
+   },
+   "7351af7a7b0d87d7": {
+    "role": "unsat",
+    "n_outputs": 2,
+    "valid": 0,
+    "results": {
+     "size_exceeded": 1
+    },
+    "verdict": "size_exceeded"
+   },
+   "9a862ae577d53b0d": {
+    "role": "unsat",
+    "n_outputs": 2,
+    "valid": 0,
+    "results": {
+     "size_exceeded": 1
+    },
+    "verdict": "size_exceeded"
+   },
+   "b8442205dd3f13b3": {
+    "role": "unsat",
+    "n_outputs": 2,
+    "valid": 0,
+    "results": {
+     "budget": 2
+    },
+    "verdict": "not_certified"
+   },
+   "dc52e776d0445fee": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 0,
+    "results": {
+     "budget": 1
+    },
+    "verdict": "not_certified"
+   },
+   "f500b5f4366f0754": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 0,
+    "results": {
+     "size_exceeded": 1
+    },
+    "verdict": "size_exceeded"
+   },
+   "084cc19562f43045": {
+    "role": "unsat",
+    "n_outputs": 35,
+    "valid": 0,
+    "results": {
+     "budget": 3,
+     "skipped_after_budget": 32
+    },
+    "verdict": "not_certified"
+   },
+   "1e234da78eeab663": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 0,
+    "results": {
+     "budget": 1
+    },
+    "verdict": "not_certified"
+   },
+   "2f7ea87f8d9abc2c": {
+    "role": "unsat",
+    "n_outputs": 33,
+    "valid": 0,
+    "results": {
+     "budget": 3,
+     "skipped_after_budget": 30
+    },
+    "verdict": "not_certified"
+   },
+   "3e66a308be9b3918": {
+    "role": "unsat",
+    "n_outputs": 8,
+    "valid": 0,
+    "results": {
+     "budget": 3,
+     "skipped_after_budget": 5
+    },
+    "verdict": "not_certified"
+   },
+   "47d9e68951c77a43": {
+    "role": "unsat",
+    "n_outputs": 16,
+    "valid": 0,
+    "results": {
+     "budget": 3,
+     "skipped_after_budget": 13
+    },
+    "verdict": "not_certified"
+   },
+   "4e86420e38fc56f3": {
+    "role": "unsat",
+    "n_outputs": 2,
+    "valid": 0,
+    "results": {
+     "budget": 2
+    },
+    "verdict": "not_certified"
+   },
+   "76d303c236ca108e": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 0,
+    "results": {
+     "budget": 1
+    },
+    "verdict": "not_certified"
+   },
+   "a181213f116669c8": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 0,
+    "results": {
+     "budget": 1
+    },
+    "verdict": "not_certified"
+   },
+   "ac261b2b8e7c176a": {
+    "role": "unsat",
+    "n_outputs": 64,
+    "valid": 0,
+    "results": {
+     "budget": 3,
+     "skipped_after_budget": 61
+    },
+    "verdict": "not_certified"
+   },
+   "aca2d412c0bc4610": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 0,
+    "results": {
+     "budget": 1
+    },
+    "verdict": "not_certified"
+   },
+   "afe5524e1b7318f0": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 0,
+    "results": {
+     "budget": 1
+    },
+    "verdict": "not_certified"
+   },
+   "bf2f436b88bc5a48": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 0,
+    "results": {
+     "budget": 1
+    },
+    "verdict": "not_certified"
+   },
+   "c22362db7ced4753": {
+    "role": "unsat",
+    "n_outputs": 16,
+    "valid": 0,
+    "results": {
+     "budget": 3,
+     "skipped_after_budget": 13
+    },
+    "verdict": "not_certified"
+   },
+   "dfd34cbf7fab1626": {
+    "role": "unsat",
+    "n_outputs": 2,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1,
+     "no_refutation": 1
+    },
+    "verdict": "partly_certified"
+   },
+   "f43a24586cd7abde": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 0,
+    "results": {
+     "budget": 1
+    },
+    "verdict": "not_certified"
+   },
+   "f7f56aa86196349d": {
+    "role": "unsat",
+    "n_outputs": 32,
+    "valid": 0,
+    "results": {
+     "budget": 3,
+     "skipped_after_budget": 29
+    },
+    "verdict": "not_certified"
+   },
+   "ff8d5c20977f594e": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 0,
+    "results": {
+     "budget": 1
+    },
+    "verdict": "not_certified"
+   },
+   "15e1ed2f96632f12": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "5cfe522eca0b519a": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "736f681cb93ad80e": {
+    "role": "unsat",
+    "n_outputs": 2,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1,
+     "budget": 1
+    },
+    "verdict": "partly_certified"
+   },
+   "9206d83a92c7ac1d": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 0,
+    "results": {
+     "budget": 1
+    },
+    "verdict": "not_certified"
+   },
+   "c928aa7494a610c5": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 0,
+    "results": {
+     "budget": 1
+    },
+    "verdict": "not_certified"
+   },
+   "02007c24ad0d4f0d": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 0,
+    "results": {
+     "budget": 1
+    },
+    "verdict": "not_certified"
+   },
+   "0a00cc5816fa8a39": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "0dd5fbb2df2f0663": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "140fa76b629c400a": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "149b27c013b355d7": {
+    "role": "unsat",
+    "n_outputs": 2,
+    "valid": 2,
+    "results": {
+     "certificate/valid": 2
+    },
+    "verdict": "certified"
+   },
+   "1eec9b7c15935f3b": {
+    "role": "unsat",
+    "n_outputs": 2,
+    "valid": 2,
+    "results": {
+     "certificate/valid": 2
+    },
+    "verdict": "certified"
+   },
+   "1f9f4c1d0f64c257": {
+    "role": "unsat",
+    "n_outputs": 8,
+    "valid": 0,
+    "results": {
+     "budget": 3,
+     "skipped_after_budget": 5
+    },
+    "verdict": "not_certified"
+   },
+   "222aa65287fe201c": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "237a4f03fcca3815": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "25990507c32e461b": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "280421d7c7153c1b": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "2865dc57f70d4354": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "2cc3fd6098bb6bf6": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "2cfb11a80ca92cca": {
+    "role": "unsat",
+    "n_outputs": 2,
+    "valid": 2,
+    "results": {
+     "certificate/valid": 2
+    },
+    "verdict": "certified"
+   },
+   "37621b7e1f01e621": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "4124d42fdc587385": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "44e3dd768c18a258": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "490e3e08a29c41dc": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "4ab41d6aec181ae7": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "5330a294eaae60cf": {
+    "role": "unsat",
+    "n_outputs": 2,
+    "valid": 2,
+    "results": {
+     "certificate/valid": 2
+    },
+    "verdict": "certified"
+   },
+   "54bdc709bcee80f9": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "577e936162f8e9af": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "58334897a7bcb240": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "5916b7d15601b7a2": {
+    "role": "unsat",
+    "n_outputs": 2,
+    "valid": 2,
+    "results": {
+     "certificate/valid": 2
+    },
+    "verdict": "certified"
+   },
+   "5a56724bc06bb05a": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "5d4dc5b29cb9aad6": {
+    "role": "unsat",
+    "n_outputs": 2,
+    "valid": 2,
+    "results": {
+     "certificate/valid": 2
+    },
+    "verdict": "certified"
+   },
+   "5eb4110253e963fc": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "5ff2e1c1ddd836e0": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "6514060edbd84f66": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 0,
+    "results": {
+     "budget": 1
+    },
+    "verdict": "not_certified"
+   },
+   "6686c98f7889eeb5": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 0,
+    "results": {
+     "budget": 1
+    },
+    "verdict": "not_certified"
+   },
+   "6fe25eff0c1dcc2a": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "70678c06e591e1f7": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 0,
+    "results": {
+     "budget": 1
+    },
+    "verdict": "not_certified"
+   },
+   "71d241a35c359710": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "7382e1f814d8ed36": {
+    "role": "unsat",
+    "n_outputs": 5,
+    "valid": 5,
+    "results": {
+     "certificate/valid": 5
+    },
+    "verdict": "certified"
+   },
+   "7f912d4f83263684": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 0,
+    "results": {
+     "budget": 1
+    },
+    "verdict": "not_certified"
+   },
+   "8326d398e09dc20c": {
+    "role": "unsat",
+    "n_outputs": 2,
+    "valid": 2,
+    "results": {
+     "certificate/valid": 2
+    },
+    "verdict": "certified"
+   },
+   "83409b7da80c0f44": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 0,
+    "results": {
+     "budget": 1
+    },
+    "verdict": "not_certified"
+   },
+   "9198ac2d788b504f": {
+    "role": "unsat",
+    "n_outputs": 2,
+    "valid": 2,
+    "results": {
+     "certificate/valid": 2
+    },
+    "verdict": "certified"
+   },
+   "9aabeee583929dca": {
+    "role": "unsat",
+    "n_outputs": 2,
+    "valid": 2,
+    "results": {
+     "certificate/valid": 2
+    },
+    "verdict": "certified"
+   },
+   "a093eeb5edb029b7": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "a2c6d4b17c1f6596": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "a708841702f96722": {
+    "role": "unsat",
+    "n_outputs": 2,
+    "valid": 2,
+    "results": {
+     "certificate/valid": 2
+    },
+    "verdict": "certified"
+   },
+   "ae17bd3f6b2b3107": {
+    "role": "unsat",
+    "n_outputs": 2,
+    "valid": 2,
+    "results": {
+     "certificate/valid": 2
+    },
+    "verdict": "certified"
+   },
+   "af87d2a4418fad17": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "b04ba52ca0ca6ab4": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "b62357d814d47c90": {
+    "role": "unsat",
+    "n_outputs": 2,
+    "valid": 2,
+    "results": {
+     "certificate/valid": 2
+    },
+    "verdict": "certified"
+   },
+   "baa68c0eee90e96f": {
+    "role": "unsat",
+    "n_outputs": 2,
+    "valid": 2,
+    "results": {
+     "certificate/valid": 2
+    },
+    "verdict": "certified"
+   },
+   "c2256cbda0e64294": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "c470eed16811e7d6": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 0,
+    "results": {
+     "budget": 1
+    },
+    "verdict": "not_certified"
+   },
+   "cc200cf1c152a52d": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "ce28400427e539f7": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "cf274a72472df06e": {
+    "role": "unsat",
+    "n_outputs": 2,
+    "valid": 2,
+    "results": {
+     "certificate/valid": 2
+    },
+    "verdict": "certified"
+   },
+   "d071bdaad1a36b57": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "d91a1624240dc5b5": {
+    "role": "unsat",
+    "n_outputs": 2,
+    "valid": 2,
+    "results": {
+     "certificate/valid": 2
+    },
+    "verdict": "certified"
+   },
+   "da8d2031b8bfde7c": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 0,
+    "results": {
+     "budget": 1
+    },
+    "verdict": "not_certified"
+   },
+   "df1cf9762ac74b56": {
+    "role": "unsat",
+    "n_outputs": 3,
+    "valid": 3,
+    "results": {
+     "certificate/valid": 3
+    },
+    "verdict": "certified"
+   },
+   "ea800dc9bea44295": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 0,
+    "results": {
+     "budget": 1
+    },
+    "verdict": "not_certified"
+   },
+   "edcbdbf292ecf839": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 0,
+    "results": {
+     "budget": 1
+    },
+    "verdict": "not_certified"
+   },
+   "ee6706d10ece89b7": {
+    "role": "unsat",
+    "n_outputs": 6,
+    "valid": 6,
+    "results": {
+     "certificate/valid": 6
+    },
+    "verdict": "certified"
+   },
+   "f1fb2c89f3f97331": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "f6b7452ea69688b9": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "fbeef3a8566b09ac": {
+    "role": "unsat",
+    "n_outputs": 1,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1
+    },
+    "verdict": "certified"
+   },
+   "1e9cbbbf4ff73d0f": {
+    "role": "control_sat",
+    "n_outputs": 1,
+    "valid": 0,
+    "results": {
+     "no_refutation": 1
+    },
+    "verdict": "not_certified"
+   },
+   "213baba5f0075855": {
+    "role": "control_sat",
+    "n_outputs": 1,
+    "valid": 0,
+    "results": {
+     "size_exceeded": 1
+    },
+    "verdict": "size_exceeded"
+   },
+   "23af7940c59c183d": {
+    "role": "control_sat",
+    "n_outputs": 1,
+    "valid": 0,
+    "results": {
+     "no_refutation": 1
+    },
+    "verdict": "not_certified"
+   },
+   "2e8df6417e545459": {
+    "role": "control_sat",
+    "n_outputs": 1,
+    "valid": 0,
+    "results": {
+     "budget": 1
+    },
+    "verdict": "not_certified"
+   },
+   "40d8d1219a39972f": {
+    "role": "control_sat",
+    "n_outputs": 1,
+    "valid": 0,
+    "results": {
+     "no_refutation": 1
+    },
+    "verdict": "not_certified"
+   },
+   "8814fe3051c72911": {
+    "role": "control_sat",
+    "n_outputs": 2,
+    "valid": 0,
+    "results": {
+     "no_refutation": 2
+    },
+    "verdict": "not_certified"
+   },
+   "90306ed8acdb8425": {
+    "role": "control_sat",
+    "n_outputs": 2,
+    "valid": 1,
+    "results": {
+     "no_refutation": 1,
+     "certificate/valid": 1
+    },
+    "verdict": "partly_certified"
+   },
+   "bd9963f8e1091791": {
+    "role": "control_sat",
+    "n_outputs": 2,
+    "valid": 0,
+    "results": {
+     "no_refutation": 2
+    },
+    "verdict": "not_certified"
+   },
+   "c015ccfa7837c3dd": {
+    "role": "control_sat",
+    "n_outputs": 64,
+    "valid": 0,
+    "results": {
+     "no_refutation": 64
+    },
+    "verdict": "not_certified"
+   },
+   "caf0e5d57b8b6559": {
+    "role": "control_sat",
+    "n_outputs": 4,
+    "valid": 0,
+    "results": {
+     "no_refutation": 4
+    },
+    "verdict": "not_certified"
+   },
+   "cbafb47d21f64996": {
+    "role": "control_sat",
+    "n_outputs": 1,
+    "valid": 0,
+    "results": {
+     "no_refutation": 1
+    },
+    "verdict": "not_certified"
+   },
+   "d345bafc65845284": {
+    "role": "control_sat",
+    "n_outputs": 5,
+    "valid": 0,
+    "results": {
+     "no_refutation": 5
+    },
+    "verdict": "not_certified"
+   },
+   "da4e642c7c7c06f4": {
+    "role": "control_sat",
+    "n_outputs": 2,
+    "valid": 1,
+    "results": {
+     "certificate/valid": 1,
+     "no_refutation": 1
+    },
+    "verdict": "partly_certified"
+   },
+   "f0437e082772b069": {
+    "role": "control_sat",
+    "n_outputs": 1,
+    "valid": 0,
+    "results": {
+     "no_refutation": 1
+    },
+    "verdict": "not_certified"
+   },
+   "71fd89ef3b707206": {
+    "role": "control_sat",
+    "n_outputs": 256,
+    "valid": 0,
+    "results": {
+     "no_refutation": 256
+    },
+    "verdict": "not_certified"
+   },
+   "9e79ca57f402ba07": {
+    "role": "control_sat",
+    "n_outputs": 3,
+    "valid": 0,
+    "results": {
+     "no_refutation": 3
+    },
+    "verdict": "not_certified"
+   },
+   "af6e72970e0ccea1": {
+    "role": "control_sat",
+    "n_outputs": 2,
+    "valid": 1,
+    "results": {
+     "budget": 1,
+     "certificate/valid": 1
+    },
+    "verdict": "partly_certified"
+   },
+   "df6de19c949d3b34": {
+    "role": "control_sat",
+    "n_outputs": 2,
+    "valid": 0,
+    "results": {
+     "no_refutation": 2
+    },
+    "verdict": "not_certified"
+   }
+  },
+  "ffcert_verdict_counts": {
+   "unsat": {
+    "not_certified": 33,
+    "size_exceeded": 3,
+    "partly_certified": 2,
+    "certified": 53
+   },
+   "control_sat": {
+    "not_certified": 14,
+    "size_exceeded": 1,
+    "partly_certified": 3
+   }
+  },
+  "timing_quality": {
+   "meaning": "cpu_s / wall_s of the recorded runs that lasted 5 s or longer; a solver that keeps its CPU stays close to 1",
+   "runs_considered": 513,
+   "cpu_share_min": 0.9888,
+   "cpu_share_p05": 0.9991,
+   "cpu_share_median": 0.9998,
+   "threshold": 0.9,
+   "recorded_runs_below_threshold": 0,
+   "recorded_timeouts_below_threshold": 0,
+   "repeated_runs_all_invocations": 0,
+   "clock_jumps_all_invocations": 0,
+   "retry_rule": "a run stopped by the wall-clock limit with cpu_s < 0.9 x wall_s is repeated, at most 2 times per run and 20 times per invocation; discarded attempts are listed under anomalies"
+  },
+  "calibration": {
+   "meaning": "time of a fixed single-thread workload run on the solver's CPU right before each recorded solver run (best of three loops). Equal times = the CPU behind the run was equally fast every time; larger times = a slower core, a lower clock frequency or a busy machine. A probe counts as slow above 1.25 x the 5th percentile",
+   "probes": 2342,
+   "min_s": 0.068076,
+   "p05_s": 0.068706,
+   "median_s": 0.069392,
+   "p95_s": 0.071068,
+   "max_s": 0.084742,
+   "p95_over_p05": 1.034,
+   "max_over_min": 1.245,
+   "slow_probes": 0,
+   "slow_share": 0.0,
+   "per_cpu": {
+    "1": {
+     "n": 922,
+     "median_s": 0.069459,
+     "min_s": 0.068076,
+     "max_s": 0.074271
+    },
+    "2": {
+     "n": 729,
+     "median_s": 0.069366,
+     "min_s": 0.068279,
+     "max_s": 0.084742
+    },
+    "3": {
+     "n": 691,
+     "median_s": 0.069348,
+     "min_s": 0.068529,
+     "max_s": 0.072903
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,37 @@
+2026-12-01T07:40:55Z machine: Intel(R) Xeon(R) CPU @ 2.80GHz | 4 logical CPUs, 4 physical cores usable | 62.8 GiB RAM (61.8 available) | Ubuntu 24.04.5 LTS | 7.0.0-1018-gcp
+2026-12-01T07:40:55Z parallel runs: 3 (chosen automatically) | 4 physical cores, 4 fast | memory allows 6 x 8192 MiB
+2026-12-01T07:40:55Z WARNING: load average is 1.02: other programs are running; timing will be noisier
+2026-12-01T07:40:55Z queries: 170 of 170 available (0 rebuilt now, all hashes verified)
+2026-12-01T07:40:57Z calibration probe, CPU 1: min 68.8 ms, median 68.8 ms, max 68.8 ms (3 probes)
+2026-12-01T07:40:57Z calibration probe, CPU 2: min 68.6 ms, median 69.5 ms, max 69.8 ms (3 probes)
+2026-12-01T07:40:57Z calibration probe, CPU 3: min 69.1 ms, median 69.4 ms, max 69.8 ms (3 probes)
+2026-12-01T07:40:57Z == yices (yices_mcsat): run 1: 24 runs to do in 24 query bundles (jobs=3; at most 0.7 h if every run hit the time limit)
+2026-12-01T07:45:57Z 495e93b52d2a8b81 yices_mcsat          r1 timeout    300.01s rss=135.7MiB
+2026-12-01T07:45:57Z 7351af7a7b0d87d7 yices_mcsat          r1 timeout    300.10s rss=1312.7MiB
+2026-12-01T07:45:58Z 2588d261d18c586d yices_mcsat          r1 timeout    300.19s rss=3276.5MiB
+2026-12-01T07:50:58Z 9a862ae577d53b0d yices_mcsat          r1 timeout    300.02s rss=229.4MiB
+2026-12-01T07:50:58Z b8442205dd3f13b3 yices_mcsat          r1 timeout    300.06s rss=1041.5MiB
+2026-12-01T07:50:58Z dc52e776d0445fee yices_mcsat          r1 timeout    300.03s rss=457.8MiB
+2026-12-01T07:55:58Z f500b5f4366f0754 yices_mcsat          r1 timeout    300.04s rss=708.2MiB
+2026-12-01T07:55:58Z 1e234da78eeab663 yices_mcsat          r1 timeout    300.00s rss=24.1MiB
+2026-12-01T07:55:58Z 084cc19562f43045 yices_mcsat          r1 timeout    300.09s rss=1560.4MiB
+2026-12-01T08:00:58Z 2f7ea87f8d9abc2c yices_mcsat          r1 timeout    300.08s rss=1404.9MiB
+2026-12-01T08:00:58Z 3e66a308be9b3918 yices_mcsat          r1 timeout    300.01s rss=190.6MiB
+2026-12-01T08:00:58Z 47d9e68951c77a43 yices_mcsat          r1 timeout    300.04s rss=706.5MiB
+2026-12-01T08:02:59Z 76d303c236ca108e yices_mcsat          r1 memout     120.85s rss=8184.6MiB
+2026-12-01T08:05:58Z 4e86420e38fc56f3 yices_mcsat          r1 timeout    300.01s rss=103.7MiB
+2026-12-01T08:05:59Z a181213f116669c8 yices_mcsat          r1 timeout    300.03s rss=435.4MiB
+2026-12-01T08:08:00Z ac261b2b8e7c176a yices_mcsat          r1 timeout    300.12s rss=2094.0MiB
+2026-12-01T08:10:59Z aca2d412c0bc4610 yices_mcsat          r1 timeout    300.10s rss=1613.9MiB
+2026-12-01T08:10:59Z afe5524e1b7318f0 yices_mcsat          r1 timeout    300.01s rss=143.8MiB
+2026-12-01T08:13:00Z bf2f436b88bc5a48 yices_mcsat          r1 timeout    300.01s rss=63.9MiB
+2026-12-01T08:15:22Z dfd34cbf7fab1626 yices_mcsat          r1 unsat      263.25s rss=105.1MiB
+2026-12-01T08:15:59Z c22362db7ced4753 yices_mcsat          r1 timeout    300.09s rss=1460.4MiB
+2026-12-01T08:18:00Z f43a24586cd7abde yices_mcsat          r1 timeout    300.01s rss=90.5MiB
+2026-12-01T08:20:23Z f7f56aa86196349d yices_mcsat          r1 timeout    300.09s rss=1486.4MiB
+2026-12-01T08:20:59Z ff8d5c20977f594e yices_mcsat          r1 timeout    300.01s rss=99.3MiB
+2026-12-01T08:20:59Z == yices (yices_mcsat), run 2 (pairs solved in run 1): 1 runs to do in 1 query bundles (jobs=3; at most 0.0 h if every run hit the time limit)
+2026-12-01T08:25:23Z dfd34cbf7fab1626 yices_mcsat          r2 unsat      263.67s rss=105.2MiB
+2026-12-01T08:25:23Z == yices (yices_mcsat), run 3 (pairs solved in run 1): 1 runs to do in 1 query bundles (jobs=3; at most 0.0 h if every run hit the time limit)
+2026-12-01T08:29:46Z dfd34cbf7fab1626 yices_mcsat          r3 unsat      262.48s rss=104.9MiB
+2026-12-01T08:29:46Z ALL DONE (yices (yices_mcsat)). Results: /home/d3vksy/z3-ff-determinism-eval/out/yices

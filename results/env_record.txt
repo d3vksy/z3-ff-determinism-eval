@@ -1,0 +1,171 @@
+== recorded 2026-11-30T23:20:47Z
+== GCP instance
+name:          kcse-vm
+id:            959478169212042874
+zone:          projects/322626826025/zones/us-central1-a
+machine type:  projects/322626826025/machineTypes/n2-highmem-8
+cpu platform:  Intel Cascade Lake
+image:         projects/ubuntu-os-cloud/global/images/ubuntu-2404-noble-amd64-v20261125
+preemptible:   FALSE
+
+== OS / kernel
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+Linux kcse-vm.us-central1-a.c.z3-solver.internal 7.0.0-1018-gcp #20~24.04.1-Ubuntu SMP PREEMPT Fri Nov 13 17:31:51 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+== CPU (lscpu)
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           46 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Xeon(R) CPU @ 2.80GHz
+CPU family:                              6
+Model:                                   85
+Thread(s) per core:                      1
+Core(s) per socket:                      4
+Socket(s):                               1
+Stepping:                                7
+BogoMIPS:                                5600.42
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm avx512f avx512dq rdseed adx smap clflushopt clwb avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves arat avx512_vnni md_clear arch_capabilities
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               128 KiB (4 instances)
+L1i cache:                               128 KiB (4 instances)
+L2 cache:                                4 MiB (4 instances)
+L3 cache:                                33 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-3
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Mitigation; Aligned branch/return thunks
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Vulnerable: Clear CPU buffers attempted, no microcode; SMT Host state unknown
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Mitigation; Enhanced IBRS
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Vulnerable: Clear CPU buffers attempted, no microcode; SMT Host state unknown
+Vulnerability Vmscape:                   Not affected
+
+== CPU topology (cpu, core, socket, online)
+CPU NODE SOCKET CORE L1d:L1i:L2:L3 ONLINE
+  0    0      0    0 0:0:0:0          yes
+  1    0      0    1 1:1:1:0          yes
+  2    0      0    2 2:2:2:0          yes
+  3    0      0    3 3:3:3:0          yes
+
+== SMT
+0
+notsupported
+
+== CPU flags (first cpu)
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm avx512f avx512dq rdseed adx smap clflushopt clwb avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves arat avx512_vnni md_clear arch_capabilities
+
+== microcode / MHz
+microcode	: 0xffffffff
+cpu MHz		: 2800.214
+cpu MHz		: 2800.214
+cpu MHz		: 2800.214
+cpu MHz		: 2800.214
+
+== memory
+               total        used        free      shared  buff/cache   available
+Mem:           64297        6272       54244           0        4439       58024
+Swap:              0           0           0
+MemTotal:       65840668 kB
+MemAvailable:   59417400 kB
+SwapTotal:             0 kB
+HugePages_Total:       0
+Hugepagesize:       2048 kB
+
+== THP / overcommit / ASLR
+always [madvise] never
+0
+2
+
+== NUMA
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-3
+
+== disk
+NAME      SIZE TYPE MOUNTPOINT                 ROTA
+loop0    66.8M loop /snap/core24/2307             0
+loop1   274.7M loop /snap/google-cloud-cli/525    0
+loop2    32.5M loop /snap/snapd/28332             0
+sda        50G disk                               0
+├─sda1     49G part /                             0
+├─sda14     4M part                               0
+├─sda15   106M part /boot/efi                     0
+└─sda16   913M part /boot                         0
+/dev/root        48G  5.9G   42G  13% /
+
+== virtualization
+google
+Google Compute Engine
+Google
+
+== core dump pattern / ulimits
+|/usr/share/apport/apport -p%p -s%s -c%c -d%d -P%P -u%u -g%g -F%F -- %E
+real-time non-blocking time  (microseconds, -R) unlimited
+core file size              (blocks, -c) 0
+data seg size               (kbytes, -d) unlimited
+scheduling priority                 (-e) 0
+file size                   (blocks, -f) unlimited
+pending signals                     (-i) 238511
+max locked memory           (kbytes, -l) 8230080
+max memory size             (kbytes, -m) unlimited
+open files                          (-n) 1024
+pipe size                (512 bytes, -p) 8
+POSIX message queues         (bytes, -q) 819200
+real-time priority                  (-r) 0
+stack size                  (kbytes, -s) 8192
+cpu time                   (seconds, -t) unlimited
+max user processes                  (-u) 238511
+virtual memory              (kbytes, -v) unlimited
+file locks                          (-x) unlimited
+
+== tool versions
+Python 3.12.3
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+ldd (Ubuntu GLIBC 2.39-0ubuntu8.12) 2.39
+Z3 version 5.3.3 - 64 bit
+cvc5 1.4.2 [git 282d5e0 on branch HEAD]
+Yices 2.8.0
+Copyright (c) 2026, SRI International.
+Linked with GMP 6.3.0
+Copyright Free Software Foundation, Inc.
+
+== tool hashes
+f6aa070c73728253a404a4a6f3f97b6d5306f61c215150f3ccaaaa709b326470  work/tools/z3-5.3.3
+754bc9abb49bcd2ae095bf07a9ba2f68759bf0f232e71f601ac642f802a59fc8  work/tools/cvc5-1.4.2
+f407434e934dd57abd7860cb41ed8f249a22d7ee1c561c34a3d5a30c6dc27c92  work/tools/ff_certificate.py
+743e051b1ee7577b61f67c0f5a0bb6f38b75c8b153b6460dfd6a49c7d4542aaa  yices/bin/yices-smt2
+
+== source versions (yices build)
+yices/src/libpoly 3d5e6fbd98639cb0941b029e23ca17c0e3c4a80a
+yices/src/yices2 1fbee54ad4620893f40836a50d74f91d4bf58bb4
+yices/src/cudd f54f533303640afd5dbe47a05ebeabb3066f2a25
+
+== load while recording
+ 23:20:47 up  9:23,  2 users,  load average: 2.33, 2.83, 2.99
+    PID PSR %CPU   RSS     ELAPSED COMMAND
+  16839   3 99.9 1905252     02:42 cvc5-1.4.2
+  16819   2 99.9 3467128     04:15 cvc5-1.4.2
+  13454   1  6.4 43388    08:56:14 python3
+     15   0  0.0     0    09:23:50 rcu_sched
+  16805   0  0.0  5528       04:21 bash
+     74   1  0.0     0    09:23:50 hwrng
+    718   3  0.0 48564    09:23:41 google_osconfig
