@@ -54,7 +54,7 @@ Configurations (`ffeval/config.py`):
 | `cvc5ff_split_bitsum` | cvc5 1.4.2 | `--produce-models --ff-solver=split --ff-bitsum` |
 | `z3ff_nobit` (ablation) | Z3 5.3.3 | `smt.ff.bit_propagation=false smt.ff.bit_bounds=false` |
 | `z3ff_alloff` (ablation) | Z3 5.3.3 | the 16 Boolean `smt.ff.*` options that are on by default, all off |
-| `z3ff_541` | Z3 5.4.1 | default |
+| `z3ff_530`, `z3ff_531`, `z3ff_532`, `z3ff_541` | Z3 5.3.0, 5.3.1, 5.3.2, 5.4.1 | default |
 | `yices_mcsat` | Yices 2 | default; the query's logic line is changed to `QF_FFA` |
 
 Run conditions: 300 s wall clock and `RLIMIT_AS` 8192 MiB per run, one pinned CPU per solver, seed 20261107.
@@ -142,6 +142,7 @@ rerun on the same certificates: all ten invalid variants were rejected (`ffcert.
 | cvc5 1.4.2 | official release, `cvc5-Linux-x86_64-static-gpl.zip` (contains CoCoA) | `754bc9abb49bcd2ae095bf07a9ba2f68759bf0f232e71f601ac642f802a59fc8` |
 | certificate checker | `scripts/ff_certificate.py` of the Z3 5.3.3 source distribution | `f407434e934dd57abd7860cb41ed8f249a22d7ee1c561c34a3d5a30c6dc27c92` |
 | Z3 5.4.1 | PyPI wheel `z3-solver` 5.4.1.0 | `ae76a37c8eb5dc0cf62ce8990f2335a9c3d1b43e43106ef4bd722dfbcc26190a` |
+| Z3 5.3.0, 5.3.1, 5.3.2 | PyPI wheels `z3-solver` 5.3.0.0, 5.3.1.0, 5.3.2.0 | pinned in `ffeval/config.py` (`Z3_EXTRA`) |
 | Yices 2 | built from source by `vm.sh yices` (tag `yices-2.8.0`, libpoly `v0.2.1`) | recorded in `run_info.json` |
 
 A download whose hash differs stops the run.

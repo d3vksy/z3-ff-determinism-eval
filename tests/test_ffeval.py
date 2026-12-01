@@ -20,6 +20,13 @@ class QueryTable(unittest.TestCase):
         self.assertEqual(sum(q["free_output"] for q in t), 6)
 
 
+class Configurations(unittest.TestCase):
+    def test_every_solver_is_known(self):
+        solvers = {"z3", "cvc5", "yices"} | set(config.Z3_EXTRA)
+        self.assertTrue(all(s in solvers for s, _ in config.CONFIGS.values()))
+        self.assertTrue(all(c in config.CONFIGS for c in config.MAIN_CONFIGS + config.ABLATION_CONFIGS + config.SUITE_CONFIGS))
+
+
 class QueryWriter(unittest.TestCase):
     def test_query_text(self):
         (name, system, _), = [s for s in r1cs.selftest_systems() if s[0] == "selftest_unsat_square"]
