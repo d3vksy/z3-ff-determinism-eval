@@ -225,6 +225,23 @@ queries whose answer changed between sat and unsat under ablation: 0
 | sat rows / model check ok | 42 / 42 |
 | max RSS of a solved z3ff run (MiB) | 64 |
 
+## QED2 files and the B1 queries of the same-named circuits
+
+| item | value |
+|---|---|
+| QED2 files / file names that are also B1 circomlibex circuit names | 101 / 101 |
+| QED2 files with the same SHA-256 as one of the 170 queries | 0 |
+
+| config | solved in both | only our query | only QED2 file | neither |
+|---|---|---|---|---|
+| z3ff | 59 | 0 | 12 | 29 |
+| cvc5ff_gb | 38 | 2 | 0 | 60 |
+| cvc5ff_split | 44 | 0 | 16 | 40 |
+
+| circuit with different answers | our query (5 main configs) | QED2 file (3 configs) |
+|---|---|---|
+| Edwards2Montgomery@montgomery@circomlib | sat | unsat |
+
 ## 16 GiB sensitivity
 
 | config | pairs | solved | timeout | memout | median max RSS (MiB) |

@@ -297,6 +297,39 @@ def qed2(res):
     ]))
 
 
+def qed2_vs_b1(res, m):
+    """Compare each QED2 file with the B1 query of the circuit that has the same name."""
+    r = Run(read(os.path.join(res, "suite_qed2", "results.csv")))
+    by_name = {}
+    for q in m.queries:
+        for part in m.meta[q]["circuit"].split(";"):
+            if part.startswith("b1:circomlibex/"):
+                by_name[part.split("/", 1)[1]] = q
+    index = read(os.path.join(res, "suite_qed2", "suite_index.csv"))
+    pairs = {}
+    for row in index:
+        name = os.path.basename(row["path"])[:-len(".smt2")]
+        if name in by_name:
+            pairs[row["query_id"]] = (name, by_name[name])
+    ours_cfg = {"z3ff": MAIN, "cvc5ff_gb": ["cvc5ff_gb"], "cvc5ff_split": ["cvc5ff_split"]}
+    ans = lambda run, q, cs: {run.st(q, c) for c in cs} & set(ANSWERS)
+    print("## QED2 files and the B1 queries of the same-named circuits\n")
+    print(table(["item", "value"], [
+        ["QED2 files / file names that are also B1 circomlibex circuit names", "%d / %d" % (
+            len(index), sum(os.path.basename(x["path"])[:-5] in by_name for x in index))],
+        ["QED2 files with the same SHA-256 as one of the 170 queries", sum(x["query_id"] in m.meta for x in index)],
+    ]))
+    rows = []
+    for c in ("z3ff", "cvc5ff_gb", "cvc5ff_split"):
+        t = collections.Counter((m.solved(o, c), r.solved(q, c)) for q, (_, o) in pairs.items())
+        rows.append([c, t[(True, True)], t[(True, False)], t[(False, True)], t[(False, False)]])
+    print(table(["config", "solved in both", "only our query", "only QED2 file", "neither"], rows))
+    print(table(["circuit with different answers", "our query (5 main configs)", "QED2 file (3 configs)"], [
+        [name, "/".join(sorted(ans(m, o, MAIN))), "/".join(sorted(ans(r, q, ours_cfg)))]
+        for q, (name, o) in sorted(pairs.items(), key=lambda kv: kv[1][0])
+        if ans(m, o, MAIN) and ans(r, q, ours_cfg) and ans(m, o, MAIN) != ans(r, q, ours_cfg)]))
+
+
 def mem16(res):
     rows = read(os.path.join(res, "mem16_16384", "results.csv"))
     print("## 16 GiB sensitivity\n")
@@ -329,6 +362,7 @@ def main():
     m, zonly, conly = main_run(res)
     z541(res, m)
     qed2(res)
+    qed2_vs_b1(res, m)
     mem16(res)
     yices(res, m, zonly, conly)
 
