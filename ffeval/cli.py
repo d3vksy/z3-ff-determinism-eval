@@ -30,7 +30,7 @@ from .queries import convert_for_yices, load_query_table, read_base, setup_queri
 from .runner import Runner, save_info
 from .selftest import selftest
 from .summary import print_status, summarize
-from .tools import setup_tools, setup_yices, setup_z3_extra
+from .tools import setup_tools, setup_yices, setup_z3_541
 from .util import Fatal, log, now_iso, run_capture, set_log_file, sha256_file
 
 EXPERIMENTS = ("main", "z541", "suite", "mem16", "yices")
@@ -358,21 +358,13 @@ def run_extension(a, work, out, info):
             w.writerow(["query_id", "sha256", "path", "bytes", "expected_status", "note"])
             w.writerows(index)
         cfgs = [c for c in a.configs.split(",") if c] if a.configs else list(C.SUITE_CONFIGS)
-        for c in cfgs:
-            if c not in C.CONFIGS:
-                raise Fatal("unknown configuration %s (known: %s)" % (c, ", ".join(C.CONFIGS)))
-            solver = C.CONFIGS[c][0]
-            if solver in C.Z3_EXTRA:
-                bins[solver] = setup_z3_extra(solver, work, info)
-            elif solver == "yices":
-                bins[solver] = setup_yices(a.yices_bin, info)
         tasks = [(q["query_id"], 1, list(cfgs)) for q in table]
     else:
         main_table = load_query_table()
         qpaths = setup_queries(a, work, info, main_table)
         table = [q for q in main_table if q["query_id"] in qpaths]
         if name == "z541":
-            bins["z3_541"] = setup_z3_extra("z3_541", work, info)
+            bins["z3_541"] = setup_z3_541(work, info)
             cfgs = ["z3ff_541"]
             tasks = [(q["query_id"], 1, list(cfgs)) for q in table]
         elif name == "mem16":

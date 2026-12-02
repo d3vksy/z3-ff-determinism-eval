@@ -13,8 +13,8 @@ try:
 except ImportError:                                    # pragma: no cover
     urlreq = None
 
-from .config import (CHECKER_MEMBER, CHECKER_SHA, CVC5_URL, CVC5_VERSION_RE, CVC5_ZIP, PYPI_JSON, VERSION, 
-                     Z3_BIN_MEMBER, Z3_EXTRA, Z3_SDIST, Z3_VERSION_LINE, Z3_WHEEL)
+from .config import (CHECKER_MEMBER, CHECKER_SHA, CVC5_URL, CVC5_VERSION_RE, CVC5_ZIP, PYPI_JSON, VERSION, Z3_541_JSON,
+                     Z3_541_MEMBER, Z3_541_VERSION_LINE, Z3_541_WHEEL, Z3_BIN_MEMBER, Z3_SDIST, Z3_VERSION_LINE, Z3_WHEEL)
 from .machine import arch_key
 from .util import Fatal, log, run_capture, sha256_file
 
@@ -165,37 +165,36 @@ def setup_tools(args, work, info):
     return {"z3": z3, "cvc5": cvc5}, checker
 
 
-def setup_z3_extra(solver, work, info):
-    """Another pinned Z3 release (config.Z3_EXTRA), taken out of its PyPI wheel. -> path of the binary"""
-    if arch_key() != "x86_64":
-        raise Fatal("the additional Z3 releases are pinned for x86-64 only")
-    version, fname, wsha, bsha = Z3_EXTRA[solver]
+def setup_z3_541(work, info):
+    arch = arch_key()
+    if arch not in Z3_541_WHEEL:
+        raise Fatal("no pinned Z3 5.4.1 wheel for architecture %s" % arch)
+    fname, wsha, bsha = Z3_541_WHEEL[arch]
     dl, tools = os.path.join(work, "downloads"), os.path.join(work, "tools")
     os.makedirs(dl, exist_ok=True)
     os.makedirs(tools, exist_ok=True)
-    wheel, z3 = os.path.join(dl, fname), os.path.join(tools, "z3-" + version)
-    if not (os.path.exists(z3) and sha256_file(z3) == bsha):
+    wheel, z3 = os.path.join(dl, fname), os.path.join(tools, "z3-5.4.1")
+    if not (os.path.exists(z3) and (bsha is None or sha256_file(z3) == bsha)):
         if not (os.path.exists(wheel) and sha256_file(wheel) == wsha):
-            req = urlreq.Request("https://pypi.org/pypi/z3-solver/%s.0/json" % version,
-                                 headers={"User-Agent": "ffeval/%s" % VERSION})
+            req = urlreq.Request(Z3_541_JSON, headers={"User-Agent": "ffeval/%s" % VERSION})
             with urlreq.urlopen(req, timeout=60) as r:
                 meta = json.loads(r.read().decode("utf-8"))
             url = [u["url"] for u in meta.get("urls", []) if u.get("filename") == fname]
             if not url:
                 raise Fatal("PyPI has no file named %s" % fname)
-            download(url[0], wheel, wsha, "Z3 %s wheel" % version)
+            download(url[0], wheel, wsha, "Z3 5.4.1 wheel")
         with zipfile.ZipFile(wheel) as z, open(z3 + ".tmp", "wb") as f:
-            f.write(z.read("z3_solver-%s.0.data/data/bin/z3" % version))
+            f.write(z.read(Z3_541_MEMBER))
         os.chmod(z3 + ".tmp", 0o755)
         os.replace(z3 + ".tmp", z3)
     got = sha256_file(z3)
-    if got != bsha:
-        raise Fatal("Z3 %s binary hash differs from the pinned one" % version)
+    if bsha and got != bsha:
+        raise Fatal("Z3 5.4.1 binary hash differs from the pinned one")
     rc, out = run_capture([z3, "--version"], 30)
-    if rc != 0 or ("Z3 version %s - 64 bit" % version) not in out:
-        raise Fatal("Z3 %s does not start or reports another version: %s" % (version, out.strip()[:200]))
-    info["tools"][solver] = {"source": "PyPI z3-solver %s.0 wheel" % version, "wheel": fname, "wheel_sha256": wsha,
-                             "path": z3, "binary_sha256": got, "version_output": out.strip()}
+    if rc != 0 or Z3_541_VERSION_LINE not in out:
+        raise Fatal("Z3 5.4.1 does not start or reports another version: %s" % out.strip()[:200])
+    info["tools"]["z3_541"] = {"source": "PyPI z3-solver 5.4.1.0 wheel", "wheel": fname, "wheel_sha256": wsha,
+                               "path": z3, "binary_sha256": got, "version_output": out.strip()}
     return z3
 
 

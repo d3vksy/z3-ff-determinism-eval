@@ -39,21 +39,16 @@ CVC5_ZIP = {   # arch -> (file name, zip sha256, member, cvc5 binary sha256)
                 "afcb7565fd6be35fed2916905578869c96349b4b9e8c89ca83e7d852ae610fad"),
 }
 CVC5_VERSION_RE = re.compile(r"cvc5 1\.4\.2\b")
-# other Z3 releases, used by the appendix experiments (commands z541 and suite --configs ...): x86-64 only.
-# solver name -> (version, wheel file, wheel sha256, z3 binary sha256)
-Z3_EXTRA = {
-    "z3_530": ("5.3.0", "z3_solver-5.3.0.0-py3-none-manylinux_2_27_x86_64.whl",
-               "b69e5ae0d82ecfc93cfdf19c4096daff479a1c59476590418d115b7f80d73a45",
-               "4da6a0f78424098b600a9112ebb9d8ce45de248a4913c26dd7d472e6dabef6d3"),
-    "z3_531": ("5.3.1", "z3_solver-5.3.1.0-py3-none-manylinux_2_27_x86_64.whl",
-               "3e2e00bc80e776849d917daa194f33759ffa61d6528a859cfc4923ee3277a386",
-               "29f796d291ae2dfca032b69c6f76c5b70be19078ccb52ab3cb6ec9a8600004a4"),
-    "z3_532": ("5.3.2", "z3_solver-5.3.2.0-py3-none-manylinux_2_27_x86_64.whl",
-               "f17df07300228a383470d4b4e1ad9daf429dc94885996712a1844a8242803935",
-               "c45e787b5d1a3d94079d1e83b98e23bbc884ccaf542ea38c3814f31ac2f79197"),
-    "z3_541": ("5.4.1", "z3_solver-5.4.1.0-py3-none-manylinux_2_27_x86_64.whl",
+# Z3 5.4.1, used only by the appendix experiment (command z541)
+Z3_541_JSON = "https://pypi.org/pypi/z3-solver/5.4.1.0/json"
+Z3_541_VERSION_LINE = "Z3 version 5.4.1 - 64 bit"
+Z3_541_MEMBER = "z3_solver-5.4.1.0.data/data/bin/z3"
+Z3_541_WHEEL = {   # arch -> (file name, wheel sha256, z3 binary sha256 or None)
+    "x86_64": ("z3_solver-5.4.1.0-py3-none-manylinux_2_27_x86_64.whl",
                "e680ce083683abca5d07c3e55c2f620ff9a29cb91c548eeeea27ae29e8060522",
                "ae76a37c8eb5dc0cf62ce8990f2335a9c3d1b43e43106ef4bd722dfbcc26190a"),
+    "aarch64": ("z3_solver-5.4.1.0-py3-none-manylinux_2_38_aarch64.whl",
+                "f056cb9714bb7c56ad7d25d86786b5a42c8a3c80e68b11f39af5f469b5366395", None),
 }
 # A run stopped by the wall-clock limit is only a valid timeout if the solver really had its CPU. If it got less
 # than this share of the wall time (machine suspended, virtual machine paused, CPU taken by something else) the
@@ -96,10 +91,7 @@ CONFIGS = {
     # ablation: Z3 with every Boolean ff option that is on by default switched off (see Z3_FF_DEFAULT_ON)
     "z3ff_alloff": ("z3", ["smt.ff.%s=false" % _n for _n in Z3_FF_DEFAULT_ON]),
     # extension experiments
-    "z3ff_530": ("z3_530", []),                           # other Z3 releases, default configuration
-    "z3ff_531": ("z3_531", []),
-    "z3ff_532": ("z3_532", []),
-    "z3ff_541": ("z3_541", []),
+    "z3ff_541": ("z3_541", []),                           # Z3 5.4.1, default configuration
     "yices_mcsat": ("yices", []),                         # Yices 2 (MCSat); reads the QF_FFA copy of a query
 }
 MAIN_CONFIGS = ["z3ff", "z3ff_nouniq", "cvc5ff_gb", "cvc5ff_split", "cvc5ff_split_bitsum"]
