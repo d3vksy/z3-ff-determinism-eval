@@ -32,7 +32,7 @@ data/
 tests/                  unit tests
 analysis/
   report.py             every table and in-text number, recomputed from results/*.csv
-  cactus.py             Figure 2 (solve-time curves) as SVG
+  cactus.py             Figure 1 (queries solved within a given time), needs matplotlib
   r1cs_digest.py, .mjs  digests of the R1CS files as read by ffeval and by the r1csfile package
   per_output.py         one query per output for a given query, solved with Z3 and cvc5
   out/                  outputs of the three scripts for the committed results
@@ -144,10 +144,10 @@ rerun on the same certificates: all ten invalid variants were rejected (`ffcert.
 
 ```bash
 python3 analysis/report.py > analysis/out/report.md        # tables and numbers
-python3 analysis/cactus.py > analysis/out/fig2_cactus.svg  # Figure 2
+python3 analysis/cactus.py analysis/out/fig1_cactus.svg     # Figure 1 (also .pdf or .png)
 ```
 
-Both scripts read only the CSV files under `results/` and use the standard library.
+Both scripts read only the CSV files under `results/`. `report.py` uses the standard library; `cactus.py` also needs matplotlib (tested with 3.11.2).
 
 R1CS parser cross-check: the 170 R1CS files of the bundle are read once by `ffeval.r1cs` and once by the
 independent `r1csfile` package (0.0.48); the two digest lists must be identical.
