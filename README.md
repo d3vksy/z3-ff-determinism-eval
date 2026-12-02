@@ -34,6 +34,7 @@ analysis/
   report.py             every table and in-text number, recomputed from results/*.csv
   cactus.py             Figure 2 (solve-time curves) as SVG
   r1cs_digest.py, .mjs  digests of the R1CS files as read by ffeval and by the r1csfile package
+  per_output.py         one query per output for a given query, solved with Z3 and cvc5
   out/                  outputs of the three scripts for the committed results
 vm.sh                   helper for a cloud VM (setup, Yices build, QED2 download, full chain, packing)
 ```
@@ -159,6 +160,13 @@ node analysis/r1cs_digest.mjs b/r1cs > js.txt && python3 analysis/r1cs_digest.py
 
 On 2026-12-02 the lists were identical for all 170 files (1,128,981 constraints); see `analysis/out/r1cs_digest.txt`.
 The check covers the header fields and every coefficient of every constraint, not the query generation after parsing.
+
+Per-output queries (`analysis/out/per_output_edwards2montgomery.txt`): for Edwards2Montgomery the full query is sat,
+the query on output 0 is unsat for Z3, cvc5 gb and cvc5 split, and the query on output 1 is sat with checked models.
+
+```bash
+python3 analysis/per_output.py da4e642c7c7c06f4 <z3> <cvc5> 60
+```
 
 ## Pinned tools
 
