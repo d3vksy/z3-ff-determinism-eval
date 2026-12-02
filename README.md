@@ -30,6 +30,11 @@ data/
   queries.csv           the 170 queries: SHA-256, tier, size, circuit names
   r1cs_bundle.tar.gz    the R1CS files the queries are rebuilt from
 tests/                  unit tests
+analysis/
+  report.py             every table and in-text number, recomputed from results/*.csv
+  cactus.py             Figure 2 (solve-time curves) as SVG
+  r1cs_digest.py, .mjs  digests of the R1CS files as read by ffeval and by the r1csfile package
+  out/                  outputs of the three scripts for the committed results
 vm.sh                   helper for a cloud VM (setup, Yices build, QED2 download, full chain, packing)
 ```
 
@@ -133,6 +138,27 @@ Solved queries in run 1 (300 s, 8192 MiB):
 negative test of the certificate checker, which expected a certificate with one changed coefficient to be
 rejected; such a certificate can still be a valid refutation. The test was replaced (commit `d0982d5`) and
 rerun on the same certificates: all ten invalid variants were rejected (`ffcert.tamper_test` in the same file).
+
+## Analysis
+
+```bash
+python3 analysis/report.py > analysis/out/report.md        # tables and numbers
+python3 analysis/cactus.py > analysis/out/fig2_cactus.svg  # Figure 2
+```
+
+Both scripts read only the CSV files under `results/` and use the standard library.
+
+R1CS parser cross-check: the 170 R1CS files of the bundle are read once by `ffeval.r1cs` and once by the
+independent `r1csfile` package (0.0.48); the two digest lists must be identical.
+
+```bash
+mkdir -p b && tar xzf data/r1cs_bundle.tar.gz -C b
+npm i --no-save --prefix analysis r1csfile@0.0.48
+node analysis/r1cs_digest.mjs b/r1cs > js.txt && python3 analysis/r1cs_digest.py b/r1cs > py.txt && cmp js.txt py.txt
+```
+
+On 2026-12-02 the lists were identical for all 170 files (1,128,981 constraints); see `analysis/out/r1cs_digest.txt`.
+The check covers the header fields and every coefficient of every constraint, not the query generation after parsing.
 
 ## Pinned tools
 

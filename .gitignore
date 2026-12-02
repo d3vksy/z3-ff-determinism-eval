@@ -9,3 +9,4 @@ __pycache__/
 /chain.log
 /results_*.tar.gz
 /results_*/
+node_modules/
