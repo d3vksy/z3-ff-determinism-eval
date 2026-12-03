@@ -231,7 +231,7 @@ def main_run(res):
         ["solved by no config", sum(not answers(q, MAIN) for q in c1)],
     ]))
 
-    print("## Table 6: how each verdict is handled\n")
+    print("## Table 7: how each verdict is handled\n")
     both_not = sum(tab[("both", v)] for v in cols[1:])
     single = [q for q in uns if group(q) != "both"]
     print(table(["verdict", "queries"], [
@@ -241,6 +241,21 @@ def main_run(res):
         ["unsat, one of Z3/cvc5 only, not fully certified", sum(verdict(q) != "all" for q in single)],
         ["no answer", len(Q) - len(z | cv)],
     ]))
+
+    print("## Table 8: confirmation level of the answers of each configuration\n")
+    y = Run(read(os.path.join(res, "yices", "results.csv")))
+    yices_unsat = {q for q in y.queries if y.st(q, y.rows[0]["config"]) == "unsat"}
+    rows = []
+    for label, cs in [(c, [c]) for c in MAIN] + [("cvc5 (any of 3)", CVC5)]:
+        sat = sum("sat" in answers(q, cs) for q in Q)
+        un = [q for q in uns if "unsat" in answers(q, cs)]
+        left = [q for q in un if verdict(q) != "all"]
+        agree = sum(group(q) == "both" for q in left)
+        rows.append([label, sat + len(un), sat, len(un) - len(left), sat + len(un) - len(left), agree, len(left) - agree,
+                     sum(q in yices_unsat for q in left if group(q) != "both")])
+    print(table(["config", "solved", "sat, model checked", "unsat, all certificates valid", "confirmed",
+                 "unsat, not fully certified, Z3 and cvc5 agree", "unsat, one of Z3/cvc5 only, not fully certified",
+                 "of which Yices2 unsat"], rows))
 
     cal = sorted(float(r["loop_s"]) * 1000 for r in read(os.path.join(res, "main", "calibration.csv")))
     pick = lambda f: cal[min(len(cal) - 1, int(len(cal) * f))]

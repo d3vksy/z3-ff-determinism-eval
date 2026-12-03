@@ -178,7 +178,7 @@ queries whose answer changed between sat and unsat under ablation: 0
 | Z3-only unsat: certificate verdicts | {'none': 3, 'out of scope': 3} |
 | solved by no config | 19 |
 
-## Table 6: how each verdict is handled
+## Table 7: how each verdict is handled
 
 | verdict | queries |
 |---|---|
@@ -187,6 +187,17 @@ queries whose answer changed between sat and unsat under ablation: 0
 | unsat, not fully certified, Z3 and cvc5 agree | 14 |
 | unsat, one of Z3/cvc5 only, not fully certified | 24 |
 | no answer | 61 |
+
+## Table 8: confirmation level of the answers of each configuration
+
+| config | solved | sat, model checked | unsat, all certificates valid | confirmed | unsat, not fully certified, Z3 and cvc5 agree | unsat, one of Z3/cvc5 only, not fully certified | of which Yices2 unsat |
+|---|---|---|---|---|---|---|---|
+| z3ff | 104 | 18 | 53 | 71 | 14 | 19 | 0 |
+| z3ff_nouniq | 104 | 18 | 53 | 71 | 14 | 19 | 0 |
+| cvc5ff_gb | 75 | 16 | 53 | 69 | 4 | 2 | 1 |
+| cvc5ff_split | 81 | 12 | 52 | 64 | 13 | 4 | 0 |
+| cvc5ff_split_bitsum | 81 | 12 | 52 | 64 | 13 | 4 | 0 |
+| cvc5 (any of 3) | 88 | 16 | 53 | 69 | 14 | 5 | 1 |
 
 ## Timing quality
 
