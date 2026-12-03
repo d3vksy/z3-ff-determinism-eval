@@ -8,6 +8,10 @@ and with other solvers.
 Status: the code is complete and the cloud run of 2026-11-30 to 2026-12-01 is finished. Its output is under
 `results/` (see [Results](#results)).
 
+Preprint: Suyun Kim, "Evaluating the Native Finite-Field Solver of Z3 5.3 for Determinism Checking of
+Zero-Knowledge Circuits," Zenodo, 2026. https://doi.org/10.5281/zenodo.24766634 (the paper cites commit
+`b53b1de` of this repository).
+
 ## Layout
 
 ```
