@@ -10,8 +10,9 @@ Status: the code is complete and the cloud run of 2026-11-30 to 2026-12-01 is fi
 
 Preprint: Suyun Kim, "Evaluating the Native Finite-Field Solver of Z3 5.3 for Determinism Checking of
 Zero-Knowledge Circuits," Zenodo, 2026. https://doi.org/10.5281/zenodo.24766634. Version 1 of the preprint
-cites commit `b53b1de` of this repository; later versions of the manuscript cite `9cbbcdc`, which adds the
-per-configuration confirmation table to `analysis/out/report.md`.
+cites commit `b53b1de` of this repository (tag `paper-v1`); the revised manuscript cites `de6e71e` (tag
+`paper-v2`), which adds the propagation check, the option diagnostics, and the per-configuration
+confirmation table of `analysis/out/report.md`.
 
 ## Layout
 
