@@ -9,8 +9,9 @@ Status: the code is complete and the cloud run of 2026-11-30 to 2026-12-01 is fi
 `results/` (see [Results](#results)).
 
 Preprint: Suyun Kim, "Evaluating the Native Finite-Field Solver of Z3 5.3 for Determinism Checking of
-Zero-Knowledge Circuits," Zenodo, 2026. https://doi.org/10.5281/zenodo.24766634 (the paper cites commit
-`b53b1de` of this repository).
+Zero-Knowledge Circuits," Zenodo, 2026. https://doi.org/10.5281/zenodo.24766634. Version 1 of the preprint
+cites commit `b53b1de` of this repository; later versions of the manuscript cite `9cbbcdc`, which adds the
+per-configuration confirmation table to `analysis/out/report.md`.
 
 ## Layout
 
@@ -39,7 +40,7 @@ analysis/
   cactus.py             Figure 1 (queries solved within a given time), needs matplotlib
   r1cs_digest.py, .mjs  digests of the R1CS files as read by ffeval and by the r1csfile package
   per_output.py         one query per output for a given query, solved with Z3 and cvc5
-  out/                  outputs of the three scripts for the committed results
+  out/                  outputs of these scripts for the committed results
 vm.sh                   helper for a cloud VM (setup, Yices build, QED2 download, full chain, packing)
 ```
 
@@ -153,6 +154,10 @@ python3 analysis/cactus.py analysis/out/fig1_cactus.svg     # Figure 1 (also .pd
 
 Both scripts read only the CSV files under `results/`. `report.py` uses the standard library; `cactus.py` also needs matplotlib (tested with 3.11.2).
 
+Two statements of the paper rest on material that is not stored in this repository: the comparison of the
+R1CS parser output with the constraints printed by circom for the 178 B1 circuits, and the preliminary runs
+on other machines that the paper mentions under external validity.
+
 R1CS parser cross-check: the 170 R1CS files of the bundle are read once by `ffeval.r1cs` and once by the
 independent `r1csfile` package (0.0.48); the two digest lists must be identical.
 
@@ -208,9 +213,9 @@ and not stored here.
 
 Done on a 2-vCPU, 7.8 GiB machine (2026-11-30):
 
-- Unit tests pass (10 tests).
+- Unit tests pass (10 tests at that date; 11 since commit `d0982d5`).
 - `check`: all 170 queries rebuild to the recorded SHA-256; the self-test passes (21 cases).
-- The package was compared with the single-file script used for the earlier conference-paper run
+- The package was compared with the single-file script of an earlier preliminary run
   (`kcse_server_run.py`, version 2026-11-27.1) on 10 queries with a 20 s / 1024 MiB limit: the 113 result
   rows and the 52 certificate rows are identical in status, order, model check and certificate verdict, and
   the CSV header is the same.
@@ -221,9 +226,10 @@ Done on a 2-vCPU, 7.8 GiB machine (2026-11-30):
 Not verified:
 
 - The model output format of Yices 2: it returned no `sat` answer in the run.
-- `vm.sh trial` and `vm.sh start` were not used; the chain was started by hand. `vm.sh qed2` does not find
-  the QED2 family by itself: in the artifact it is the folder `experiments/benchmarks/smt2/picus`
-  (101 files, two of them identical).
+- `vm.sh trial` and `vm.sh start` were not used; the chain was started by hand. At the time of the run
+  `vm.sh qed2` did not find the QED2 family by itself: in the artifact it is the folder
+  `experiments/benchmarks/smt2/picus` (101 files, two of them identical). The script was changed afterwards
+  to extract that folder (commit `4bbbe6c`); a rerun of the changed command is not recorded here.
 
 ## License
 
