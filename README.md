@@ -42,6 +42,7 @@ analysis/
   r1cs_digest.py, .mjs  digests of the R1CS files as read by ffeval and by the r1csfile package
   per_output.py         one query per output for a given query, solved with Z3 and cvc5
   propagate.py          the propagation check on the 170 circuits of the bundle
+  option_probe.py       diagnostic runs of Z3 with single options changed
   out/                  outputs of these scripts for the committed results
 vm.sh                   helper for a cloud VM (setup, Yices build, QED2 download, full chain, packing)
 ```
@@ -143,7 +144,8 @@ Solved queries in run 1 (300 s, 8192 MiB):
 - `yices`: Yices 2.8.0 answered 1 of these 24 queries within the limits (BabyDbl, `unsat`, one of the five
   cvc5-only queries) and none of the 19 Z3-only queries.
 - `mem16`: none of the 131 pairs that hit the 8192 MiB limit was solved with 16384 MiB.
-- Ablations on the 104 queries solved by `z3ff`: `z3ff_nobit` solves 94, `z3ff_alloff` 103.
+- Ablations on the 104 queries solved by `z3ff`: `z3ff_nobit` solves 94, `z3ff_alloff` 103. In the option
+  diagnostics, the 10 queries lost by `z3ff_nobit` are answered again when `smt.ff.root_split` is off as well.
 
 `results/main/run_info.json` records one anomaly, `cert_tamper`. It comes from the first version of the
 negative test of the certificate checker, which expected a certificate with one changed coefficient to be
@@ -159,8 +161,8 @@ python3 analysis/cactus.py analysis/out/fig1_cactus.svg        # Figure 1 (also 
 ```
 
 `report.py` and `cactus.py` read the CSV files under `results/`; `report.py` also reads
-`analysis/out/propagation.csv`. `report.py` uses the standard library; `cactus.py` also needs matplotlib
-(tested with 3.11.2).
+`analysis/out/propagation.csv` and `analysis/out/option_probe.csv`. `report.py` uses the standard library;
+`cactus.py` also needs matplotlib (tested with 3.11.2).
 
 Propagation check (`ffeval/propagate.py`): a wire of the R1CS is determined when any two satisfying
 assignments with the same inputs give it the same value. Inputs are determined; a wire becomes determined
@@ -170,6 +172,15 @@ powers of two (times a common factor) and whose sum cannot wrap around the prime
 determined, the determinism query is unsat. The check is sound and incomplete, uses no solver, and reads the
 R1CS files of the bundle, not the query files. It proves 87 of the 170 circuits, none of them a circuit with
 a sat answer; the tests in `tests/test_ffeval.py` include systems that it must not prove.
+
+Option diagnostics (`analysis/option_probe.py`): statuses and statistics of Z3 5.3.3 with single options
+changed, used to explain the ablation. The committed `analysis/out/option_probe.csv` comes from a run on
+2026-12-04 on a different machine than the experiments (2 vCPUs, 30 s and 4 GiB per run, one run at a time).
+It is not timing data.
+
+```bash
+python3 analysis/option_probe.py <z3> > analysis/out/option_probe.csv
+```
 
 Two statements of the paper rest on material that is not stored in this repository: the comparison of the
 R1CS parser output with the constraints printed by circom for the 178 B1 circuits, and the preliminary runs

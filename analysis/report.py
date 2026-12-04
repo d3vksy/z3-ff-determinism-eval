@@ -392,6 +392,26 @@ def yices(res, m, zonly, conly):
         [m.name(q), dict(r.all_status[(q, cfg)]), ", ".join("%.1f" % w for w in r.walls[(q, cfg)])] for q in r.queries if r.solved(q, cfg)]))
 
 
+def option_probe():
+    rows = read(os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "option_probe.csv"))
+    print("## Option diagnostics (30 s per run, another machine; statuses and statistics only)\n")
+    uniq = [r for r in rows if r["probe"] == "unique"]
+    out = []
+    for options in ("", "smt.ff.unique=false"):
+        part = [r for r in uniq if r["options"] == options]
+        out.append([options or "default", len(part), sum(r["status"] == r["main_run_status"] for r in part),
+                    sum(r["status"] == "none" for r in part), sum(bool(r["ff_unique"]) for r in part)])
+    print(table(["options", "queries", "same answer as the main run", "no answer", "runs with ff-unique counters"], out))
+    by = {(r["query_id"], r["options"]): r["status"] for r in uniq}
+    print("queries whose answer differs between the two option sets: %d\n" % sum(
+        by[(q, "")] != by[(q, "smt.ff.unique=false")] for q, o in by if not o))
+    bits = [r for r in rows if r["probe"] == "bits"]
+    sets = sorted({r["options"] for r in bits}, key=lambda o: (len(o.split()), o))
+    print(table(["options (queries lost by z3ff_nobit)", "queries", "unsat", "sat", "no answer"], [
+        [o, sum(r["options"] == o for r in bits)] + [sum(r["options"] == o and r["status"] == s for r in bits)
+                                                      for s in ("unsat", "sat", "none")] for o in sets]))
+
+
 def main():
     res = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results")
     print("# Numbers recomputed from the result CSV files\n")
@@ -401,6 +421,7 @@ def main():
     qed2_vs_b1(res, m)
     mem16(res)
     yices(res, m, zonly, conly)
+    option_probe()
 
 
 if __name__ == "__main__":

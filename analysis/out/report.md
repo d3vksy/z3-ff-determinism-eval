@@ -303,3 +303,20 @@ queries whose answer changed between sat and unsat under ablation: 0
 |---|---|---|
 | b1:circomlib/BabyDbl@babyjub | {1: 'unsat', 2: 'unsat', 3: 'unsat'} | 263.3, 263.7, 262.5 |
 
+## Option diagnostics (30 s per run, another machine; statuses and statistics only)
+
+| options | queries | same answer as the main run | no answer | runs with ff-unique counters |
+|---|---|---|---|---|
+| default | 104 | 103 | 1 | 103 |
+| smt.ff.unique=false | 104 | 103 | 1 | 0 |
+
+queries whose answer differs between the two option sets: 0
+
+| options (queries lost by z3ff_nobit) | queries | unsat | sat | no answer |
+|---|---|---|---|---|
+| smt.ff.bit_bounds=false | 10 | 10 | 0 | 0 |
+| smt.ff.bit_propagation=false | 10 | 0 | 0 | 10 |
+| smt.ff.bit_propagation=false smt.ff.bit_bounds=false | 10 | 0 | 0 | 10 |
+| smt.ff.bit_propagation=false smt.ff.root_split=false | 10 | 10 | 0 | 0 |
+| smt.ff.bit_propagation=false smt.ff.bit_bounds=false smt.ff.root_split=false | 10 | 10 | 0 | 0 |
+
