@@ -173,9 +173,29 @@ def main_run(res):
     group = lambda q: ("both" if "unsat" in answers(q, CVC5) else "Z3 only") if m.st(q, "z3ff") == "unsat" else "cvc5 only"
     tab = collections.Counter((group(q), verdict(q)) for q in uns)
     cols = ["all", "some", "none", "out of scope"]
-    rows = [[g, sum(tab[(g, v)] for v in cols)] + [tab[(g, v)] for v in cols] for g in ("both", "Z3 only", "cvc5 only")]
-    rows.append(["total", len(uns)] + [sum(tab[(g, v)] for g in ("both", "Z3 only", "cvc5 only")) for v in cols])
-    print(table(["group", "queries"] + cols, rows))
+    here = os.path.dirname(os.path.abspath(__file__))
+    proved = {r["query_id"] for r in read(os.path.join(here, "out", "propagation.csv")) if r["proved"] == "1"}
+    confirmed = lambda q: verdict(q) == "all" or q in proved
+    groups = ("both", "Z3 only", "cvc5 only")
+    rows = [[g, sum(tab[(g, v)] for v in cols)] + [tab[(g, v)] for v in cols] +
+            [sum(q in proved for q in uns if group(q) == g), sum(confirmed(q) for q in uns if group(q) == g)] for g in groups]
+    rows.append(["total", len(uns)] + [sum(tab[(g, v)] for g in groups) for v in cols] +
+                [sum(q in proved for q in uns), sum(confirmed(q) for q in uns)])
+    print(table(["group", "queries"] + cols + ["proved by propagation", "certified or proved"], rows))
+    unsolved = [q for q in Q if not answers(q, MAIN)]
+    print(table(["propagation check", "value"], [
+        ["circuits proved deterministic", "%d of %d" % (len(proved & set(Q)), len(Q))],
+        ["queries with a sat answer that are proved (must be 0)", sum(q in proved for q in Q if "sat" in answers(q, MAIN))],
+        ["unsat queries: certified only / proved only / both", "%d / %d / %d" % (
+            sum(verdict(q) == "all" and q not in proved for q in uns), sum(verdict(q) != "all" and q in proved for q in uns),
+            sum(verdict(q) == "all" and q in proved for q in uns))],
+        ["queries without an answer that are proved", "%d of %d" % (sum(q in proved for q in unsolved), len(unsolved))],
+    ]))
+    print(table(["proved without a solver answer", "tier", "constraints", "z3ff", "gb", "split"], [
+        [m.name(q), m.meta[q]["tier"], int(m.meta[q]["n_constraints"]), m.st(q, "z3ff"), m.st(q, "cvc5ff_gb"), m.st(q, "cvc5ff_split")]
+        for q in sorted(unsolved, key=m.name) if q in proved]))
+    print(table(["unsat, neither certified nor proved", "tier", "group", "certificate"], [
+        [m.name(q), m.meta[q]["tier"], group(q), verdict(q)] for q in sorted(uns, key=m.name) if not confirmed(q)]))
     valid = [r for r in cert if r["check"] == "valid"]
     controls = [q for q, d in per.items() if d["role"] != "unsat"]
     print(table(["item", "value"], [
@@ -198,8 +218,9 @@ def main_run(res):
         print("B1 %s: %d queries, constraints %d-%d, median %s" % (label, len(v), v[0], v[-1], statistics.median(v)))
     print()
     zonly = sorted((q for q in z - cv if m.st(q, "z3ff") == "unsat"), key=lambda q: (m.meta[q]["tier"], m.name(q)))
-    print(table(["Z3-only unsat", "tier", "constraints", "certificate", "nobit", "alloff"], [
-        [m.name(q), m.meta[q]["tier"], nc(q), verdict(q), m.st(q, "z3ff_nobit"), m.st(q, "z3ff_alloff")] for q in zonly]))
+    print(table(["Z3-only unsat", "tier", "constraints", "certificate", "propagation", "nobit", "alloff"], [
+        [m.name(q), m.meta[q]["tier"], nc(q), verdict(q), "proved" if q in proved else "no", m.st(q, "z3ff_nobit"),
+         m.st(q, "z3ff_alloff")] for q in zonly]))
 
     print("## Ablation\n")
     rows = []
@@ -232,14 +253,13 @@ def main_run(res):
     ]))
 
     print("## Table 7: how each verdict is handled\n")
-    both_not = sum(tab[("both", v)] for v in cols[1:])
-    single = [q for q in uns if group(q) != "both"]
     print(table(["verdict", "queries"], [
         ["sat, model checked", sum("sat" in answers(q, MAIN) for q in Q)],
-        ["unsat, all certificates valid", sum(tab[(g, "all")] for g in ("both", "Z3 only", "cvc5 only"))],
-        ["unsat, not fully certified, Z3 and cvc5 agree", both_not],
-        ["unsat, one of Z3/cvc5 only, not fully certified", sum(verdict(q) != "all" for q in single)],
-        ["no answer", len(Q) - len(z | cv)],
+        ["unsat, certified or proved by propagation", sum(confirmed(q) for q in uns)],
+        ["unsat, neither, Z3 and cvc5 agree", sum(not confirmed(q) and group(q) == "both" for q in uns)],
+        ["unsat, neither, one of Z3/cvc5 only", sum(not confirmed(q) and group(q) != "both" for q in uns)],
+        ["no answer, proved by propagation", sum(q in proved for q in unsolved)],
+        ["no answer", sum(q not in proved for q in unsolved)],
     ]))
 
     print("## Table 8: confirmation level of the answers of each configuration\n")
@@ -249,12 +269,13 @@ def main_run(res):
     for label, cs in [(c, [c]) for c in MAIN] + [("cvc5 (any of 3)", CVC5)]:
         sat = sum("sat" in answers(q, cs) for q in Q)
         un = [q for q in uns if "unsat" in answers(q, cs)]
-        left = [q for q in un if verdict(q) != "all"]
+        left = [q for q in un if not confirmed(q)]
         agree = sum(group(q) == "both" for q in left)
-        rows.append([label, sat + len(un), sat, len(un) - len(left), sat + len(un) - len(left), agree, len(left) - agree,
+        rows.append([label, sat + len(un), sat, sum(verdict(q) == "all" for q in un), len(un) - len(left),
+                     sat + len(un) - len(left), agree, len(left) - agree,
                      sum(q in yices_unsat for q in left if group(q) != "both")])
-    print(table(["config", "solved", "sat, model checked", "unsat, all certificates valid", "confirmed",
-                 "unsat, not fully certified, Z3 and cvc5 agree", "unsat, one of Z3/cvc5 only, not fully certified",
+    print(table(["config", "solved", "sat, model checked", "unsat, all certificates valid", "unsat, certified or proved",
+                 "confirmed", "unsat, neither, Z3 and cvc5 agree", "unsat, neither, one of Z3/cvc5 only",
                  "of which Yices2 unsat"], rows))
 
     cal = sorted(float(r["loop_s"]) * 1000 for r in read(os.path.join(res, "main", "calibration.csv")))

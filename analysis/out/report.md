@@ -99,12 +99,39 @@ B1 Z3-only queries: 13 from 8 templates; B1 cvc5-only: 4 from 4 templates
 
 ## Table 5: confirmation of unsat answers
 
-| group | queries | all | some | none | out of scope |
+| group | queries | all | some | none | out of scope | proved by propagation | certified or proved |
+|---|---|---|---|---|---|---|---|
+| both | 67 | 53 | 1 | 13 | 0 | 58 | 66 |
+| Z3 only | 19 | 0 | 0 | 16 | 3 | 18 | 18 |
+| cvc5 only | 5 | 0 | 1 | 4 | 0 | 2 | 2 |
+| total | 91 | 53 | 2 | 33 | 3 | 78 | 86 |
+
+| propagation check | value |
+|---|---|
+| circuits proved deterministic | 87 of 170 |
+| queries with a sat answer that are proved (must be 0) | 0 |
+| unsat queries: certified only / proved only / both | 8 / 33 / 45 |
+| queries without an answer that are proved | 9 of 61 |
+
+| proved without a solver answer | tier | constraints | z3ff | gb | split |
 |---|---|---|---|---|---|
-| both | 67 | 53 | 1 | 13 | 0 |
-| Z3 only | 19 | 0 | 0 | 16 | 3 |
-| cvc5 only | 5 | 0 | 1 | 4 | 0 |
-| total | 91 | 53 | 2 | 33 | 3 |
+| b1:circomlibex/Main@main@circomlib | B1 | 204465 | memout | memout | timeout |
+| b1:circomlibex/Num2Bits@bitify@circomlib_128 | B1 | 129 | timeout | timeout | timeout |
+| b1:circomlibex/Num2Bits@bitify@circomlib_253 | B1 | 254 | timeout | timeout | timeout |
+| b1:circomlibex/Sha256_2@sha256_2@circomlib | B1 | 204462 | memout | memout | timeout |
+| b1:circomlibex/Sha256compression@sha256compression@circomlib | B1 | 202784 | memout | memout | timeout |
+| b1:circomlibex/SigmaPlus@sigmaplus@circomlib | B1 | 1027 | timeout | timeout | timeout |
+| b1:circomlibex/T1@t1@circomlib | B1 | 772 | timeout | timeout | timeout |
+| b1:circomlibex/T2@t2@circomlib | B1 | 706 | timeout | timeout | timeout |
+| c1:Moonsong-Labs__zksync-social-login-circuit__openzeppelin_non_determinism_of_some_inputs | C1 | 103520 | timeout | memout | memout |
+
+| unsat, neither certified nor proved | tier | group | certificate |
+|---|---|---|---|
+| b1:circomlib/BabyDbl@babyjub | B1 | cvc5 only | some |
+| b1:circomlibex/Num2BitsNeg@bitify@circomlib_8 | B1 | cvc5 only | none |
+| c1:banyancomputer__hot-proofs-blake3-circom__koukyosyumei_checkdepth_comparator_overflow | C1 | both | some |
+| c1:inference-labs-inc__subnet-2-circom__koukyosyumei_clamp_comparator_overflow | C1 | cvc5 only | none |
+| c1:selfxyz__self__zksecurity_missing_boolean_constraints_in_the_merkle_tree_path_leads_to_an_attacker_being_able_to_craft_a_fake_merkle_proof_for_an_arbitrary_leaf | C1 | Z3 only | out of scope |
 
 | item | value |
 |---|---|
@@ -119,27 +146,27 @@ unsat queries not fully certified: 38 (budget 34, no refutation 1, out of scope 
 B1 fully certified: 51 queries, constraints 1-114, median 4
 B1 not fully certified: 28 queries, constraints 9-1502, median 37.5
 
-| Z3-only unsat | tier | constraints | certificate | nobit | alloff |
-|---|---|---|---|---|---|
-| b1:circomlib/Poseidon@poseidon | B1 | 761 | none | unsat | unsat |
-| b1:circomlibex/BinSub@binsub@circomlib_16 | B1 | 18 | none | unsat | unsat |
-| b1:circomlibex/BinSum@binsum@circomlib_32_2 | B1 | 34 | none | unsat | unsat |
-| b1:circomlibex/BinSum@binsum@circomlib_32_5 | B1 | 36 | none | unsat | unsat |
-| b1:circomlibex/Num2Bits@bitify@circomlib_16 | B1 | 17 | none | unsat | unsat |
-| b1:circomlibex/Num2Bits@bitify@circomlib_32 | B1 | 33 | none | unsat | unsat |
-| b1:circomlibex/Num2Bits@bitify@circomlib_64 | B1 | 65 | none | unsat | unsat |
-| b1:circomlibex/SMTHash1@smthash_mimc@circomlib | B1 | 740 | none | unsat | unsat |
-| b1:circomlibex/SMTHash1@smthash_poseidon@circomlib | B1 | 930 | none | unsat | unsat |
-| b1:circomlibex/SMTHash2@smthash_mimc@circomlib | B1 | 740 | none | unsat | unsat |
-| b1:circomlibex/SMTHash2@smthash_poseidon@circomlib | B1 | 764 | none | unsat | unsat |
-| b1:circomlibex/SMTProcessorLevel@smtprocessorlevel@circomlib | B1 | 1502 | none | unsat | unsat |
-| b1:circomlibex/SMTVerifierLevel@smtverifierlevel@circomlib | B1 | 751 | none | unsat | unsat |
-| c1:Rate-Limiting-Nullifier__circom-rln__veridise_spammers_may_slash_themselves | C1 | 581 | none | unsat | unsat |
-| c1:Unirep__Unirep__veridise_missing_range_checks_on_comparison_circuits | C1 | 1981 | none | unsat | unsat |
-| c1:selfxyz__self__zksecurity_missing_boolean_constraints_in_the_merkle_tree_path_leads_to_an_attacker_being_able_to_craft_a_fake_merkle_proof_for_an_arbitrary_leaf | C1 | 3136 | out of scope | unsat | unsat |
-| c1:selfxyz__self__zksecurity_second_pre_image_attacks_on_packbytesandposeidon_may_be_used_to_register_arbitrary_passports_and_dsc_certificates | C1 | 1168 | none | unsat | unsat |
-| c1:semaphore-protocol__semaphore__veridise_no_zero_value_validation | C1 | 17689 | out of scope | unsat | unsat |
-| c1:worm-privacy__proof-of-burn__koukyosyumei_spend_missing_range_check | C1 | 3804 | out of scope | unsat | unsat |
+| Z3-only unsat | tier | constraints | certificate | propagation | nobit | alloff |
+|---|---|---|---|---|---|---|
+| b1:circomlib/Poseidon@poseidon | B1 | 761 | none | proved | unsat | unsat |
+| b1:circomlibex/BinSub@binsub@circomlib_16 | B1 | 18 | none | proved | unsat | unsat |
+| b1:circomlibex/BinSum@binsum@circomlib_32_2 | B1 | 34 | none | proved | unsat | unsat |
+| b1:circomlibex/BinSum@binsum@circomlib_32_5 | B1 | 36 | none | proved | unsat | unsat |
+| b1:circomlibex/Num2Bits@bitify@circomlib_16 | B1 | 17 | none | proved | unsat | unsat |
+| b1:circomlibex/Num2Bits@bitify@circomlib_32 | B1 | 33 | none | proved | unsat | unsat |
+| b1:circomlibex/Num2Bits@bitify@circomlib_64 | B1 | 65 | none | proved | unsat | unsat |
+| b1:circomlibex/SMTHash1@smthash_mimc@circomlib | B1 | 740 | none | proved | unsat | unsat |
+| b1:circomlibex/SMTHash1@smthash_poseidon@circomlib | B1 | 930 | none | proved | unsat | unsat |
+| b1:circomlibex/SMTHash2@smthash_mimc@circomlib | B1 | 740 | none | proved | unsat | unsat |
+| b1:circomlibex/SMTHash2@smthash_poseidon@circomlib | B1 | 764 | none | proved | unsat | unsat |
+| b1:circomlibex/SMTProcessorLevel@smtprocessorlevel@circomlib | B1 | 1502 | none | proved | unsat | unsat |
+| b1:circomlibex/SMTVerifierLevel@smtverifierlevel@circomlib | B1 | 751 | none | proved | unsat | unsat |
+| c1:Rate-Limiting-Nullifier__circom-rln__veridise_spammers_may_slash_themselves | C1 | 581 | none | proved | unsat | unsat |
+| c1:Unirep__Unirep__veridise_missing_range_checks_on_comparison_circuits | C1 | 1981 | none | proved | unsat | unsat |
+| c1:selfxyz__self__zksecurity_missing_boolean_constraints_in_the_merkle_tree_path_leads_to_an_attacker_being_able_to_craft_a_fake_merkle_proof_for_an_arbitrary_leaf | C1 | 3136 | out of scope | no | unsat | unsat |
+| c1:selfxyz__self__zksecurity_second_pre_image_attacks_on_packbytesandposeidon_may_be_used_to_register_arbitrary_passports_and_dsc_certificates | C1 | 1168 | none | proved | unsat | unsat |
+| c1:semaphore-protocol__semaphore__veridise_no_zero_value_validation | C1 | 17689 | out of scope | proved | unsat | unsat |
+| c1:worm-privacy__proof-of-burn__koukyosyumei_spend_missing_range_check | C1 | 3804 | out of scope | proved | unsat | unsat |
 
 ## Ablation
 
@@ -183,21 +210,22 @@ queries whose answer changed between sat and unsat under ablation: 0
 | verdict | queries |
 |---|---|
 | sat, model checked | 18 |
-| unsat, all certificates valid | 53 |
-| unsat, not fully certified, Z3 and cvc5 agree | 14 |
-| unsat, one of Z3/cvc5 only, not fully certified | 24 |
-| no answer | 61 |
+| unsat, certified or proved by propagation | 86 |
+| unsat, neither, Z3 and cvc5 agree | 1 |
+| unsat, neither, one of Z3/cvc5 only | 4 |
+| no answer, proved by propagation | 9 |
+| no answer | 52 |
 
 ## Table 8: confirmation level of the answers of each configuration
 
-| config | solved | sat, model checked | unsat, all certificates valid | confirmed | unsat, not fully certified, Z3 and cvc5 agree | unsat, one of Z3/cvc5 only, not fully certified | of which Yices2 unsat |
-|---|---|---|---|---|---|---|---|
-| z3ff | 104 | 18 | 53 | 71 | 14 | 19 | 0 |
-| z3ff_nouniq | 104 | 18 | 53 | 71 | 14 | 19 | 0 |
-| cvc5ff_gb | 75 | 16 | 53 | 69 | 4 | 2 | 1 |
-| cvc5ff_split | 81 | 12 | 52 | 64 | 13 | 4 | 0 |
-| cvc5ff_split_bitsum | 81 | 12 | 52 | 64 | 13 | 4 | 0 |
-| cvc5 (any of 3) | 88 | 16 | 53 | 69 | 14 | 5 | 1 |
+| config | solved | sat, model checked | unsat, all certificates valid | unsat, certified or proved | confirmed | unsat, neither, Z3 and cvc5 agree | unsat, neither, one of Z3/cvc5 only | of which Yices2 unsat |
+|---|---|---|---|---|---|---|---|---|
+| z3ff | 104 | 18 | 53 | 84 | 102 | 1 | 1 | 0 |
+| z3ff_nouniq | 104 | 18 | 53 | 84 | 102 | 1 | 1 | 0 |
+| cvc5ff_gb | 75 | 16 | 53 | 57 | 73 | 0 | 2 | 1 |
+| cvc5ff_split | 81 | 12 | 52 | 66 | 78 | 1 | 2 | 0 |
+| cvc5ff_split_bitsum | 81 | 12 | 52 | 66 | 78 | 1 | 2 | 0 |
+| cvc5 (any of 3) | 88 | 16 | 53 | 68 | 84 | 1 | 3 | 1 |
 
 ## Timing quality
 

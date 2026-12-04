@@ -6,7 +6,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from ffeval import certify, config, execute, machine, modelcheck, queries, r1cs  # noqa: E402
+from ffeval import certify, config, execute, machine, modelcheck, propagate, queries, r1cs  # noqa: E402
 
 P = config.PRIME
 
@@ -112,6 +112,57 @@ class Certificates(unittest.TestCase):
         self.assertEqual(sorted(v), ["changed_input", "scaled_root"])
         self.assertTrue(v["scaled_root"].endswith("  (mul 0 3 ())\n  (mul 1 2 ()))\n :root 2)\n"))
         self.assertIn(":inputs (\n  ((2 0)(6)))", v["changed_input"])
+
+
+class Propagation(unittest.TestCase):
+    @staticmethod
+    def bits(n, boolean=None, coefs=None):
+        """n output bits (wires 1..n) and one input (wire n+1): sum(coef_i*b_i) = in, b_i*(b_i-1) = 0."""
+        cons = [[[(i, 1)], [(i, 1), (0, P - 1)], []] for i in (range(1, n + 1) if boolean is None else boolean)]
+        coefs = coefs or [1 << i for i in range(n)]
+        cons.append([[(i + 1, k) for i, k in enumerate(coefs)] + [(n + 1, P - 1)], [(0, 1)], []])
+        return r1cs.tiny_r1cs(n, 1, cons)
+
+    def proved(self, system):
+        return propagate.prove(system)["proved"]
+
+    def test_known_answers(self):
+        for name, system, expected in r1cs.selftest_systems():
+            self.assertEqual(self.proved(system), expected == "unsat", name)
+
+    def test_bit_sum_must_not_wrap(self):
+        self.assertTrue(self.proved(self.bits(253)))                       # 2^253 - 1 < p
+        self.assertFalse(self.proved(self.bits(254)))                      # 2^254 - 1 >= p: two bit vectors can agree
+
+    def test_bit_rule_conditions(self):
+        self.assertFalse(self.proved(self.bits(3, boolean=[1, 3])))        # b2 is not Boolean
+        self.assertFalse(self.proved(self.bits(2, coefs=[1, 1])))          # b1 + b2 = in: (1,0) and (0,1)
+        self.assertFalse(self.proved(self.bits(2, coefs=[1, 3])))          # not powers of two: outside the rule
+        self.assertTrue(self.proved(self.bits(3, coefs=[P - 2, P - 4, P - 8])))   # -2*(b1 + 2*b2 + 4*b3) = in
+        self.assertFalse(self.proved(self.bits(2, coefs=[(P + 1) // 2, 1])))      # 1/2 and 1: m*sum is not < p
+        idem = [[[(1, 3)], [(1, 5)], [(1, 15)]], [[(2, 1)], [(2, 1)], [(2, 1)]],  # (3b1)*(5b1) = 15b1, b2*b2 = b2
+                [[(1, 1), (2, 2), (3, P - 1)], [(0, 1)], []]]                     # b1 + 2*b2 = in
+        self.assertTrue(self.proved(r1cs.tiny_r1cs(2, 1, idem)))
+        self.assertFalse(self.proved(r1cs.tiny_r1cs(2, 1, idem[1:])))
+
+    def test_linear_rule_conditions(self):
+        t = r1cs.tiny_r1cs
+        self.assertFalse(self.proved(t(1, 2, [[[(1, 1)], [(2, 1)], [(3, 1)]]])))            # out*in1 = in2
+        self.assertFalse(self.proved(t(1, 1, [[[(1, 1)], [(0, 1)], [(1, 1)]]])))            # out*1 = out
+        self.assertTrue(self.proved(t(1, 1, [[[(1, 2)], [(0, 3)], [(1, 5), (2, 1)]]])))     # (2out)*3 = 5out + in
+        self.assertFalse(self.proved(t(1, 1, [[[(1, 1)], [(1, 1)], [(2, 1)]],               # out*out = in
+                                              [[(2, 1)], [(0, 1)], [(2, 1)]]])))            # in = in
+        chain = [[[(3, 1)], [(2, 1)], [(1, 1)]], [[(2, 1)], [(2, 1)], [(3, 1)]]]            # t*in = out, in*in = t
+        self.assertTrue(self.proved(t(1, 1, chain, n_internal=1)))
+        self.assertFalse(self.proved(t(1, 1, chain[:1], n_internal=1)))                     # t is free
+
+    def test_committed_output(self):
+        here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(here, "analysis", "out", "propagation.csv")) as f:
+            rows = f.read().split("\n")[1:-1]
+        self.assertEqual(len(rows), 170)
+        free = {q["query_id"] for q in queries.load_query_table() if q["free_output"]}
+        self.assertFalse([r for r in rows if r.split(",")[0] in free and r.split(",")[3] == "1"])
 
 
 if __name__ == "__main__":

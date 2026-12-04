@@ -26,6 +26,7 @@ ffeval/                 the harness (Python >= 3.6, standard library only)
   runner.py             measured runs (pinning, order, repeats, calibration probe)
   modelcheck.py         independent model checks (Python integers mod p)
   certify.py            Z3 (ff-certify) certificates and their stand-alone check
+  propagate.py          determinism check on R1CS by propagation, without a solver
   selftest.py           known-answer checks run before any measurement
   machine.py            machine record, choice of CPUs, preflight
   calibration.py        statistics of the calibration probes
@@ -40,6 +41,7 @@ analysis/
   cactus.py             Figure 1 (queries solved within a given time), needs matplotlib
   r1cs_digest.py, .mjs  digests of the R1CS files as read by ffeval and by the r1csfile package
   per_output.py         one query per output for a given query, solved with Z3 and cvc5
+  propagate.py          the propagation check on the 170 circuits of the bundle
   out/                  outputs of these scripts for the committed results
 vm.sh                   helper for a cloud VM (setup, Yices build, QED2 download, full chain, packing)
 ```
@@ -135,6 +137,9 @@ Solved queries in run 1 (300 s, 8192 MiB):
 - Runs 2 and 3 never changed a status.
 - Of the 91 queries with an `unsat` answer, 53 are fully certified; 19 are `unsat` for Z3 only and 5 for
   cvc5 only.
+- The propagation check (see [Analysis](#analysis)) proves 78 of these 91 queries, 18 of the 19 Z3-only ones
+  among them; 86 are fully certified or proved. It also proves 9 circuits whose queries no configuration
+  answered.
 - `yices`: Yices 2.8.0 answered 1 of these 24 queries within the limits (BabyDbl, `unsat`, one of the five
   cvc5-only queries) and none of the 19 Z3-only queries.
 - `mem16`: none of the 131 pairs that hit the 8192 MiB limit was solved with 16384 MiB.
@@ -148,11 +153,23 @@ rerun on the same certificates: all ten invalid variants were rejected (`ffcert.
 ## Analysis
 
 ```bash
-python3 analysis/report.py > analysis/out/report.md        # tables and numbers
-python3 analysis/cactus.py analysis/out/fig1_cactus.svg     # Figure 1 (also .pdf or .png)
+python3 analysis/propagate.py > analysis/out/propagation.csv   # propagation check, about 15 s, no solver
+python3 analysis/report.py > analysis/out/report.md           # tables and numbers
+python3 analysis/cactus.py analysis/out/fig1_cactus.svg        # Figure 1 (also .pdf or .png)
 ```
 
-Both scripts read only the CSV files under `results/`. `report.py` uses the standard library; `cactus.py` also needs matplotlib (tested with 3.11.2).
+`report.py` and `cactus.py` read the CSV files under `results/`; `report.py` also reads
+`analysis/out/propagation.csv`. `report.py` uses the standard library; `cactus.py` also needs matplotlib
+(tested with 3.11.2).
+
+Propagation check (`ffeval/propagate.py`): a wire of the R1CS is determined when any two satisfying
+assignments with the same inputs give it the same value. Inputs are determined; a wire becomes determined
+through a constraint that is linear in it with a nonzero constant coefficient once all other wires of the
+constraint are determined, or through a linear constraint over Boolean wires whose coefficients are distinct
+powers of two (times a common factor) and whose sum cannot wrap around the prime. If every output is
+determined, the determinism query is unsat. The check is sound and incomplete, uses no solver, and reads the
+R1CS files of the bundle, not the query files. It proves 87 of the 170 circuits, none of them a circuit with
+a sat answer; the tests in `tests/test_ffeval.py` include systems that it must not prove.
 
 Two statements of the paper rest on material that is not stored in this repository: the comparison of the
 R1CS parser output with the constraints printed by circom for the 178 B1 circuits, and the preliminary runs
@@ -213,7 +230,7 @@ and not stored here.
 
 Done on a 2-vCPU, 7.8 GiB machine (2026-11-30):
 
-- Unit tests pass (10 tests at that date; 11 since commit `d0982d5`).
+- Unit tests pass (10 tests at that date; 11 since commit `d0982d5`, 16 with the propagation check).
 - `check`: all 170 queries rebuild to the recorded SHA-256; the self-test passes (21 cases).
 - The package was compared with the single-file script of an earlier preliminary run
   (`kcse_server_run.py`, version 2026-11-27.1) on 10 queries with a 20 s / 1024 MiB limit: the 113 result
